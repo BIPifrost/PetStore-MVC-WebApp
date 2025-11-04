@@ -39,3 +39,5 @@ build/
 /.idea/
 
 /src/main/java/csu/web/mypetstore/persistance/DBUtil.java
+/out/
+/target/

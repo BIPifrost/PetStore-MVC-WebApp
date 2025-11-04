@@ -44,12 +44,9 @@
         </tr>
 
         <tr>
-            <td><stripes:link class="Button"
-                              beanclass="org.mybatis.jpetstore.web.actions.CartActionBean"
-                              event="addItemToCart">
-                <stripes:param name="workingItemId" value="${sessionScope.item.itemId}" />
-                Add to Cart
-            </stripes:link></td>
+            <td>
+                <a href="addItemToCart?workingItemId=${sessionScope.item.itemId}" class="Button">Add to Cart</a>
+            </td>
         </tr>
     </table>
 
