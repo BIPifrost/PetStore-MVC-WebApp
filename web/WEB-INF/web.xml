@@ -112,4 +112,31 @@
         <servlet-name>SignOnServlet</servlet-name>
         <url-pattern>/signOn</url-pattern>
     </servlet-mapping>
+
+    <servlet>
+        <servlet-name>NewAccountServlet</servlet-name>
+        <servlet-class>csu.web.mypetstore.web.servlet.NewAccountServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>NewAccountServlet</servlet-name>
+        <url-pattern>/newAccount</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>EditAccountServlet</servlet-name>
+        <servlet-class>csu.web.mypetstore.web.servlet.EditAccountServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>EditAccountServlet</servlet-name>
+        <url-pattern>/myAccount</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>SignOffServlet</servlet-name>
+        <servlet-class>csu.web.mypetstore.web.servlet.SignOffServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SignOffServlet</servlet-name>
+        <url-pattern>/signoff</url-pattern>
+    </servlet-mapping>
 </web-app>
