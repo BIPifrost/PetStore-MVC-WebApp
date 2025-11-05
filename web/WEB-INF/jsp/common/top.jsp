@@ -1,4 +1,4 @@
-<%@ page contentType="text/html;charset=UTF-8" language="java"%>+
+<%@ page contentType="text/html;charset=UTF-8" language="java"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c"%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/fmt" prefix="fmt"%>
 
@@ -24,10 +24,16 @@
         <div id="MenuContent">
             <a href="cartForm"><img align="middle" name="img_cart" src="images/cart.gif" /></a>
             <img align="middle" src="images/separator.gif" />
-            <a href="#">Sign In</a>
-            <a href="#">Sign Out</a>
-            <img align="middle" src="images/separator.gif" />
-            <a href="#">My Account</a>
+
+            <c:if test="${sessionScope.loginAccount == null}">
+                <a href="signonForm">Sign In</a>
+            </c:if>
+
+            <c:if test="${sessionScope.loginAccount != null}">
+                <a href="">Sign Out</a>
+                <img align="middle" src="images/separator.gif" />
+                <a href="">My Account</a>
+            </c:if>
             <img align="middle" src="images/separator.gif" />
             <a href="help.html">?</a>
         </div>
