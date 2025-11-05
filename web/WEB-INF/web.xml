@@ -15,6 +15,15 @@
     </servlet-mapping>
 
     <servlet>
+        <servlet-name>SearchProductServlet</servlet-name>
+        <servlet-class>csu.web.mypetstore.web.servlet.SearchProductServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>SearchProductServlet</servlet-name>
+        <url-pattern>/searchForm</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
         <servlet-name>CategoryFormServlet</servlet-name>
         <servlet-class>csu.web.mypetstore.web.servlet.CategoryFormServlet</servlet-class>
     </servlet>

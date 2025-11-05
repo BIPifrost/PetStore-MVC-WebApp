@@ -24,6 +24,12 @@
             <scope>provided</scope>
         </dependency>
 
+        <dependency>
+            <groupId>net.sourceforge.stripes</groupId>
+            <artifactId>stripes</artifactId>
+            <version>1.5.4</version>
+        </dependency>
+
         <!-- JSP API -->
         <dependency>
             <groupId>javax.servlet.jsp</groupId>
