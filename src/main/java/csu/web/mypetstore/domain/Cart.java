@@ -7,8 +7,17 @@ import java.util.*;
 public class Cart implements Serializable {
 
     private static final long serialVersionUID = 8329559983943337176L;
+    private int cartId; // 新增：购物车主键
+    private String userId; // 新增：关联用户ID
+    private Date createdTime; // 新增：创建时间
+    private Date updatedTime; // 新增：更新时间
     private final Map<String, CartItem> itemMap = Collections.synchronizedMap(new HashMap<String, CartItem>());
     private final List<CartItem> itemList = new ArrayList<CartItem>();
+
+    // 新增：通过itemId获取购物项
+    public CartItem getItemById(String itemId) {
+        return itemMap.get(itemId);
+    }
 
     public Iterator<CartItem> getCartItems() {
         return itemList.iterator();
@@ -30,17 +39,15 @@ public class Cart implements Serializable {
         return itemMap.containsKey(itemId);
     }
 
-    public void addItem(Item item, boolean isInStock) {
-        CartItem cartItem = (CartItem) itemMap.get(item.getItemId());
-        if (cartItem == null) {
-            cartItem = new CartItem();
-            cartItem.setItem(item);
-            cartItem.setQuantity(0);
-            cartItem.setInStock(isInStock);
-            itemMap.put(item.getItemId(), cartItem);
+    public void addItem(CartItem cartItem) {
+        String itemId = cartItem.getItem().getItemId();
+        if (itemMap.containsKey(itemId)) {
+            CartItem existingItem = itemMap.get(itemId);
+            existingItem.setQuantity(existingItem.getQuantity() + cartItem.getQuantity());
+        } else {
+            itemMap.put(itemId, cartItem);
             itemList.add(cartItem);
         }
-        cartItem.incrementQuantity();
     }
 
     public Item removeItemById(String itemId) {
@@ -74,5 +81,37 @@ public class Cart implements Serializable {
             subTotal = subTotal.add(listPrice.multiply(quantity));
         }
         return subTotal;
+    }
+
+    public int getCartId() {
+        return cartId;
+    }
+
+    public void setCartId(int cartId) {
+        this.cartId = cartId;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
+    public void setUserId(String userId) {
+        this.userId = userId;
+    }
+
+    public Date getCreatedTime() {
+        return createdTime;
+    }
+
+    public void setCreatedTime(Date createdTime) {
+        this.createdTime = createdTime;
+    }
+
+    public Date getUpdatedTime() {
+        return updatedTime;
+    }
+
+    public void setUpdatedTime(Date updatedTime) {
+        this.updatedTime = updatedTime;
     }
 }
