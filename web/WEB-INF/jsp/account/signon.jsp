@@ -13,7 +13,7 @@
         <input type="submit" value="Login">
     </form>
     Need a username and password?
-    <a href="registerForm">Register Now!</a>
+    <a href="newAccount">Register Now!</a>
 
 </div>
 
