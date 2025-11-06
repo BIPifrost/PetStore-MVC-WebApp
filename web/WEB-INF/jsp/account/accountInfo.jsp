@@ -11,7 +11,10 @@
     </tr>
     <tr>
         <td>Email:</td>
-        <td><input type="text" name="email" size="40" value="${sessionScope.loginAccount.email}"/></td>
+        <td>
+            <input type="text" id="emailInput" name="email" size="40" value="${sessionScope.loginAccount.email}"/>
+            <button type="button" id="sendCodeButton" onclick="sendVerificationCode()">发送验证码</button>
+        </td>
     </tr>
     <tr>
         <td>Phone:</td>
