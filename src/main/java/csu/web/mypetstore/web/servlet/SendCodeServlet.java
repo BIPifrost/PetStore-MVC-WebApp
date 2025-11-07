@@ -9,7 +9,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import csu.web.mypetstore.persistance.MailUtil;
 
-// 假设您的 web.xml 或 @WebServlet 映射路径为 /sendCode
 @WebServlet("/sendCode")
 public class SendCodeServlet extends HttpServlet {
 

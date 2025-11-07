@@ -37,6 +37,9 @@ public class EditAccountServlet extends HttpServlet {
             return;
         }
 
+        // 【新增/保留】设置一个属性，标记当前请求来自编辑页面
+        req.setAttribute("isEditPage", true);
+
         // 设置语言和分类列表到request中，供JSP使用
         req.setAttribute("languages", LANGUAGE_LIST);
         req.setAttribute("categories", CATEGORY_LIST);
@@ -86,6 +89,7 @@ public class EditAccountServlet extends HttpServlet {
             req.setAttribute("languages", LANGUAGE_LIST);
             req.setAttribute("categories", CATEGORY_LIST);
             req.setAttribute("editAccountMsg", msg);
+            req.setAttribute("isEditPage", true);
             req.getRequestDispatcher(EDIT_ACCOUNT_FORM).forward(req, resp);
             return;
         }
@@ -155,6 +159,7 @@ public class EditAccountServlet extends HttpServlet {
             req.setAttribute("languages", LANGUAGE_LIST);
             req.setAttribute("categories", CATEGORY_LIST);
             req.setAttribute("editAccountMsg", msg);
+            req.setAttribute("isEditPage", true);
             req.getRequestDispatcher(EDIT_ACCOUNT_FORM).forward(req, resp);
         }
     }
