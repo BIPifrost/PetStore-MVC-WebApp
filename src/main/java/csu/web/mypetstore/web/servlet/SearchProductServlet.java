@@ -47,7 +47,7 @@ public class SearchProductServlet extends HttpServlet {
         }
 
         // 处理搜索请求时
-        Account account = (Account) session.getAttribute("loginAccount");
+        Account account = (session != null) ? (Account) session.getAttribute("loginAccount") : null;
         if (account != null) {
             List<Product> results = catalogService.searchProductList(keyword);
             LogUtils.recordLog(
