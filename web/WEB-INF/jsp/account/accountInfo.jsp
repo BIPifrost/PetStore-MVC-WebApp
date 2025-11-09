@@ -1,3 +1,4 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
 <h3>Account Information</h3>
 
 <table>
@@ -12,8 +13,13 @@
     <tr>
         <td>Email:</td>
         <td>
-            <input type="text" id="emailInput" name="email" size="40" value="${sessionScope.loginAccount.email}"/>
-            <button type="button" id="sendCodeButton" onclick="sendVerificationCode()">发送验证码</button>
+            <input type="text" id="emailInput" name="email"
+                   size="40" value="${sessionScope.loginAccount.email}"/>
+
+            <%-- 【新增】只有当 requestScope.isEditPage 不为 true 时才显示发送验证码按钮 --%>
+            <c:if test="${!requestScope.isEditPage}">
+                <button type="button" id="sendCodeButton" onclick="sendVerificationCode()">发送验证码</button>
+            </c:if>
         </td>
     </tr>
     <tr>
