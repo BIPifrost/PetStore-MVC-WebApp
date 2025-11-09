@@ -1,13 +1,11 @@
 package csu.web.mypetstore.web.servlet;
 
-import csu.web.mypetstore.domain.Account;
-import csu.web.mypetstore.domain.Cart;
-import csu.web.mypetstore.domain.CartItem;
-import csu.web.mypetstore.domain.Item;
+import csu.web.mypetstore.domain.*;
 import csu.web.mypetstore.persistance.CartDao;
 import csu.web.mypetstore.persistance.CartItemDao;
 import csu.web.mypetstore.persistance.impl.CartDaoImpl;
 import csu.web.mypetstore.persistance.impl.CartItemDaoImpl;
+import csu.web.mypetstore.persistance.impl.UserOperationLogDaoImpl;
 import csu.web.mypetstore.service.CatalogService;
 
 import javax.servlet.ServletException;
@@ -66,6 +64,14 @@ public class AddItemToCartServlet extends HttpServlet {
             cart.addItem(cartItem);
             cartItemDao.saveCartItem(cartItem);
         }
+
+        // 添加购物车后记录日志
+        UserOperationLog log = new UserOperationLog();
+        log.setUserId(account.getUsername());
+        log.setOperationType("ADD_TO_CART");
+        log.setTargetId(workingItemId); // 商品ID
+        log.setDetails("添加商品到购物车: " + workingItemId + ", 数量: 1");
+        new UserOperationLogDaoImpl().insertLog(log);
 
         // 更新购物车时间
         cartDao.updateCart(cart);

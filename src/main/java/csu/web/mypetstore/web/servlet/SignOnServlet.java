@@ -2,6 +2,8 @@ package csu.web.mypetstore.web.servlet;
 
 import csu.web.mypetstore.domain.Account;
 import csu.web.mypetstore.domain.Product;
+import csu.web.mypetstore.domain.UserOperationLog;
+import csu.web.mypetstore.persistance.impl.UserOperationLogDaoImpl;
 import csu.web.mypetstore.service.AccountService;
 import csu.web.mypetstore.service.CatalogService;
 
@@ -49,6 +51,12 @@ public class SignOnServlet extends HttpServlet {
                 }
 
                 resp.sendRedirect("mainForm");
+                // 假设登录成功后执行以下代码
+                UserOperationLog log = new UserOperationLog();
+                log.setUserId(loginAccount.getUsername());
+                log.setOperationType("LOGIN");
+                log.setDetails("用户登录系统");
+                new UserOperationLogDaoImpl().insertLog(log);
             }
         }
 

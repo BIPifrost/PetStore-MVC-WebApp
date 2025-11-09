@@ -20,6 +20,7 @@ public class NewOrderFormServlet extends HttpServlet {
         if(loginAccount == null) {
             resp.sendRedirect("signonForm");
         }else{
+
             req.getRequestDispatcher(NEW_ORDER_FORM).forward(req, resp);
         }
     }

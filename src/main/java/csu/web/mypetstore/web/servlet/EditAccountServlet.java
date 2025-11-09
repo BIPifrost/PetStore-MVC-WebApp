@@ -1,9 +1,11 @@
 package csu.web.mypetstore.web.servlet;
 
 import csu.web.mypetstore.domain.Account;
+import csu.web.mypetstore.domain.OperationType;
 import csu.web.mypetstore.domain.Product;
 import csu.web.mypetstore.service.AccountService;
 import csu.web.mypetstore.service.CatalogService;
+import csu.web.mypetstore.util.LogUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -31,17 +33,17 @@ public class EditAccountServlet extends HttpServlet {
         HttpSession session = req.getSession();
         Account loginAccount = (Account) session.getAttribute("loginAccount");
 
-        // 检查用户是否已登录
+        // 检查用户是否已登录：未登录则重定向到登录页
         if (loginAccount == null) {
             resp.sendRedirect("signon");
             return;
         }
 
-        // 设置语言和分类列表到request中，供JSP使用
+        // 传递语言/分类列表到JSP（用于下拉框渲染）
         req.setAttribute("languages", LANGUAGE_LIST);
         req.setAttribute("categories", CATEGORY_LIST);
 
-        // 显示编辑账户表单页面，预填充当前账户信息
+        // 转发到编辑表单页（预填充当前登录用户信息）
         req.getRequestDispatcher(EDIT_ACCOUNT_FORM).forward(req, resp);
     }
 
@@ -50,7 +52,7 @@ public class EditAccountServlet extends HttpServlet {
         HttpSession session = req.getSession();
         Account loginAccount = (Account) session.getAttribute("loginAccount");
 
-        // 检查用户是否已登录
+        // 1. 登录校验：未登录则跳转到登录页
         if (loginAccount == null) {
             resp.sendRedirect("signon");
             return;
@@ -58,11 +60,11 @@ public class EditAccountServlet extends HttpServlet {
 
         String username = loginAccount.getUsername();
 
-        // 获取表单数据
-        this.password = req.getParameter("password");
-        this.repeatedPassword = req.getParameter("repeatedPassword");
+        // 2. 获取表单提交的所有数据
+        this.password = req.getParameter("password"); // 新密码（可为空，空则不更新）
+        this.repeatedPassword = req.getParameter("repeatedPassword"); // 重复新密码
 
-        // 获取账户详细信息
+        // 账户基本信息
         String firstName = req.getParameter("firstName");
         String lastName = req.getParameter("lastName");
         String email = req.getParameter("email");
@@ -74,18 +76,17 @@ public class EditAccountServlet extends HttpServlet {
         String zip = req.getParameter("zip");
         String country = req.getParameter("country");
 
-        // 获取偏好设置
+        // 偏好设置（语言、收藏分类、列表显示、横幅显示）
         String languagePreference = req.getParameter("languagePreference");
         String favouriteCategoryId = req.getParameter("favouriteCategoryId");
-        boolean listOption = "on".equals(req.getParameter("listOption"));
+        boolean listOption = "on".equals(req.getParameter("listOption")); // 复选框选中则为true
         boolean bannerOption = "on".equals(req.getParameter("bannerOption"));
 
-        // 校验密码输入（如果提供了新密码）
+        // 3. 密码校验：如果输入了新密码，校验一致性（空则跳过校验）
         if (!validatePassword()) {
-            // 重新设置语言和分类列表
             req.setAttribute("languages", LANGUAGE_LIST);
             req.setAttribute("categories", CATEGORY_LIST);
-            req.setAttribute("editAccountMsg", msg);
+            req.setAttribute("editAccountMsg", msg); // 传递错误信息到JSP
             req.getRequestDispatcher(EDIT_ACCOUNT_FORM).forward(req, resp);
             return;
         }
@@ -93,7 +94,7 @@ public class EditAccountServlet extends HttpServlet {
         try {
             AccountService accountService = new AccountService();
 
-            // 获取当前账户的完整信息
+            // 4. 获取更新前的原始账户信息（关键：用于获取oldName）
             Account currentAccount = accountService.getAccount(username);
             if (currentAccount == null) {
                 this.msg = "账户不存在";
@@ -102,7 +103,10 @@ public class EditAccountServlet extends HttpServlet {
                 return;
             }
 
-            // 更新账户信息
+            // 保存更新前的姓名（修复oldName未定义问题）
+            String oldName = currentAccount.getFirstName() + currentAccount.getLastName();
+
+            // 5. 更新账户信息（覆盖原始数据）
             currentAccount.setFirstName(firstName);
             currentAccount.setLastName(lastName);
             currentAccount.setEmail(email);
@@ -118,40 +122,49 @@ public class EditAccountServlet extends HttpServlet {
             currentAccount.setListOption(listOption);
             currentAccount.setBannerOption(bannerOption);
 
-            // 只有在提供了新密码时才更新密码
+            // 6. 密码更新：仅当新密码不为空时才更新（避免覆盖为空）
             if (password != null && !password.trim().isEmpty()) {
                 currentAccount.setPassword(password);
             }
 
-            // 更新账户信息到数据库
+            // 7. 提交更新到数据库（仅需调用一次，原代码重复调用了updateAccount）
             accountService.updateAccount(currentAccount);
 
-            // 重新获取更新后的账户信息（确保获取最新数据）
-            Account updatedAccount = accountService.getAccount(username);
-            updatedAccount.setPassword(null); // 清除密码
+            // 8. 构建更新后的账户信息（清除密码，避免Session中存储敏感数据）
+            Account updatedAccount = currentAccount; // 无需重新查询，currentAccount已是最新
+            updatedAccount.setPassword(null); // 清除密码（安全优化）
 
-            // 更新session中的账户信息
+            // 9. 更新Session中的登录信息（保证后续请求使用最新数据）
             session.setAttribute("loginAccount", updatedAccount);
 
-            // 更新收藏列表
+            // 10. 同步更新收藏商品列表（如果用户开启了“列表显示”偏好）
             if (updatedAccount.isListOption() && updatedAccount.getFavouriteCategoryId() != null) {
                 try {
                     CatalogService catalogService = new CatalogService();
                     List<Product> myList = catalogService.getProductListByCategory(updatedAccount.getFavouriteCategoryId());
-                    session.setAttribute("myList", myList);
+                    session.setAttribute("myList", myList); // 存入Session，供JSP展示
                 } catch (Exception e) {
-                    // 如果加载收藏列表失败，不影响主要功能
-                    System.err.println("Failed to load favorite list: " + e.getMessage());
+                    System.err.println("加载收藏商品列表失败：" + e.getMessage());
+                    // 收藏列表加载失败不影响主流程，仅打印日志
                 }
             }
 
-            // 更新成功，重定向到主页面
+            // 11. 记录操作日志（修复oldName后，正常记录）
+            String newName = updatedAccount.getFirstName() + updatedAccount.getLastName();
+            LogUtils.recordLog(
+                    updatedAccount.getUsername(),
+                    OperationType.UPDATE_ACCOUNT,
+                    updatedAccount.getUsername(),
+                    "更新用户信息：姓名从'" + oldName + "'改为'" + newName + "'"
+            );
+
+            // 12. 更新成功，重定向到主页面（重定向避免表单重复提交）
             resp.sendRedirect("mainForm");
 
         } catch (Exception e) {
             e.printStackTrace();
-            this.msg = "系统错误，更新账户信息失败: " + e.getMessage();
-            // 重新设置语言和分类列表
+            this.msg = "系统错误，更新账户失败：" + e.getMessage();
+            // 异常时返回编辑页，显示错误信息
             req.setAttribute("languages", LANGUAGE_LIST);
             req.setAttribute("categories", CATEGORY_LIST);
             req.setAttribute("editAccountMsg", msg);
@@ -159,18 +172,24 @@ public class EditAccountServlet extends HttpServlet {
         }
     }
 
+    /**
+     * 密码校验逻辑：仅当输入新密码时才校验（空则跳过）
+     */
     private boolean validatePassword() {
-        // 如果提供了新密码，则验证
+        // 只有当新密码或重复密码不为空时，才需要校验
         if ((password != null && !password.trim().isEmpty()) ||
                 (repeatedPassword != null && !repeatedPassword.trim().isEmpty())) {
+            // 新密码为空
             if (password == null || password.trim().isEmpty()) {
                 this.msg = "新密码不能为空";
                 return false;
             }
+            // 重复密码为空
             if (repeatedPassword == null || repeatedPassword.trim().isEmpty()) {
                 this.msg = "重复密码不能为空";
                 return false;
             }
+            // 两次密码不一致
             if (!password.equals(repeatedPassword)) {
                 this.msg = "两次输入的密码不一致";
                 return false;
