@@ -41,7 +41,7 @@
 
     <div id="Search">
         <div id="SearchContent">
-            <form action="Catalog.action" method="post">
+            <form action="searchForm" method="post">
                 <input type="hidden" name="searchProducts" value="true" />
                 <input type="text" name="keyword" size="14" />
                 <input type="submit" value="Search" />

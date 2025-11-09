@@ -75,4 +75,8 @@ public class Cart implements Serializable {
         }
         return subTotal;
     }
+
+    public boolean isEmpty() {
+        return itemList.isEmpty();
+    }
 }
