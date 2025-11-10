@@ -145,6 +145,7 @@ public class AccountDaoImpl implements AccountDao {
 
             DBUtil.closePreparedStatement(preparedStatement);
             DBUtil.closeConnection(connection);
+            System.out.println("Inserted account successfully");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -163,6 +164,7 @@ public class AccountDaoImpl implements AccountDao {
 
             DBUtil.closePreparedStatement(preparedStatement);
             DBUtil.closeConnection(connection);
+            System.out.println("Inserted profile successfully");
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -180,6 +182,7 @@ public class AccountDaoImpl implements AccountDao {
 
             DBUtil.closePreparedStatement(preparedStatement);
             DBUtil.closeConnection(connection);
+            System.out.println("Inserted signon successfully");
         } catch (Exception e) {
             e.printStackTrace();
         }

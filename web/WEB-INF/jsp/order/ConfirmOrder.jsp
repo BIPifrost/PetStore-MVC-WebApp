@@ -165,7 +165,7 @@
         </tr>
     </table>
 
-    <a href="${pageContext.request.contextPath}/ViewOrder" class="Button">Confirm</a>
+    <a href="${pageContext.request.contextPath}/ConfirmOrder" class="Button">Confirm</a>
 </div>
 
 <%@ include file="../common/bottom.jsp"%>

@@ -70,7 +70,7 @@
 
         <c:if test="${sessionScope.cart.numberOfItems > 0}">
             <a href="NewOrderForm" class="Button">Proceed to Checkout</a>
-        </c:if>
+    </c:if>
     </div>
 
     <div id="MyList">

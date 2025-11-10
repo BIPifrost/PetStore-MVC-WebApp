@@ -45,7 +45,7 @@
                 <area alt="Cats" coords="225,240,295,310"
                       href="categoryForm?categoryId=CATS" shape="RECT" />
                 <area alt="Birds" coords="280,180,350,250"
-                      href="" shape="RECT" />
+                      href="categoryForm?categoryId=BIRDS" shape="RECT" />
             </map>
             <img height="355" src="images/splash.gif" align="middle"
                  usemap="#estoremap" width="350" /></div>

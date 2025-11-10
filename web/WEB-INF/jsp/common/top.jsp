@@ -30,9 +30,9 @@
             </c:if>
 
             <c:if test="${sessionScope.loginAccount != null}">
-                <a href="">Sign Out</a>
+                <a href="signoff">Sign Out</a>
                 <img align="middle" src="images/separator.gif" />
-                <a href="">My Account</a>
+                <a href="myAccount">My Account</a>
             </c:if>
             <img align="middle" src="images/separator.gif" />
             <a href="help.html">?</a>
@@ -72,4 +72,3 @@
     </div>
 
     <div id="Content">
-
