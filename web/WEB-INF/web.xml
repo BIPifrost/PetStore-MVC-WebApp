@@ -5,19 +5,6 @@
          version="2.5">
     <display-name>Archetype Created Web Application</display-name>
 
-    <filter>
-        <filter-name>CharacterEncodingFilter</filter-name>
-        <filter-class>csu.web.mypetstore.web.CharacterEncodingFilter</filter-class>
-        <init-param>
-            <param-name>encoding</param-name>
-            <param-value>UTF-8</param-value>
-        </init-param>
-    </filter>
-    <filter-mapping>
-        <filter-name>CharacterEncodingFilter</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
-
     <servlet>
         <servlet-name>MainFormServlet</servlet-name>
         <servlet-class>csu.web.mypetstore.web.servlet.MainFormServlet</servlet-class>
