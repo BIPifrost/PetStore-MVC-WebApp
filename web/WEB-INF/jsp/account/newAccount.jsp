@@ -33,8 +33,8 @@
 
         <table>
             <tr>
-                <td>验证码:</td>
-                <td><input type="text" name="verificationCode" size="6" placeholder="请输入6位验证码" required /></td>
+                <td>Vertification Code:</td>
+                <td><input type="text" name="verificationCode" size="6" placeholder="Input the Vertification Code" required /></td>
             </tr>
         </table>
         <input type="submit" value="Save Account Information" />
@@ -64,7 +64,7 @@
     function sendVerificationCode() {
         var email = document.getElementById("emailInput").value;
         if (!email) {
-            alert("请输入邮箱地址！");
+            alert("input the email");
             return;
         }
 

@@ -18,7 +18,7 @@
 
             <%-- 【新增】只有当 requestScope.isEditPage 不为 true 时才显示发送验证码按钮 --%>
             <c:if test="${!requestScope.isEditPage}">
-                <button type="button" id="sendCodeButton" onclick="sendVerificationCode()">发送验证码</button>
+                <button type="button" id="sendCodeButton" onclick="sendVerificationCode()">Send Vertification Code</button>
             </c:if>
         </td>
     </tr>
