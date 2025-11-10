@@ -1,8 +1,9 @@
 package csu.web.mypetstore.web.servlet;
 
-import csu.web.mypetstore.domain.Item;
-import csu.web.mypetstore.domain.Product;
+import csu.web.mypetstore.domain.*;
+import csu.web.mypetstore.persistance.impl.UserOperationLogDaoImpl;
 import csu.web.mypetstore.service.CatalogService;
+import csu.web.mypetstore.util.LogUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
@@ -26,6 +27,19 @@ public class ItemFormServlet extends HttpServlet {
         HttpSession session = req.getSession();
         session.setAttribute("product", product);
         session.setAttribute("item", item);
+
+        // 用户查看商品详情时
+        Account account = (Account) session.getAttribute("loginAccount");
+        if (account != null) {
+            LogUtils.recordLog(
+                    account.getUsername(),
+                    OperationType.BROWSE_PRODUCT,
+                    itemId,
+                    "浏览商品: " + item.getProduct().getName() + "（ID:" + itemId + "）"
+            );
+        }
+
         req.getRequestDispatcher(ITEM_FORM).forward(req, resp);
+
     }
 }

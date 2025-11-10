@@ -1,7 +1,11 @@
 package csu.web.mypetstore.web.servlet;
 
+import csu.web.mypetstore.domain.Account;
+import csu.web.mypetstore.domain.OperationType;
 import csu.web.mypetstore.domain.Product;
 import csu.web.mypetstore.service.CatalogService; // 需要导入 Service 层
+import csu.web.mypetstore.util.LogUtils;
+
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -26,6 +30,7 @@ public class SearchProductServlet extends HttpServlet {
         String keyword = request.getParameter("keyword");
 
         // 2. 检查并处理输入
+        HttpSession session = null;
         if (keyword != null && !keyword.trim().isEmpty()) {
 
             // 实例化 Service
@@ -36,9 +41,21 @@ public class SearchProductServlet extends HttpServlet {
             List<Product> productList = catalogService.searchProductList(keyword);
 
             // 3. 将结果存储到 Session
-            HttpSession session = request.getSession();
+            session = request.getSession();
             // 键名 "productList" 必须与 searchproduct.jsp 中使用的 ${sessionScope.productList} 一致
             session.setAttribute("productList", productList);
+        }
+
+        // 处理搜索请求时
+        Account account = (session != null) ? (Account) session.getAttribute("loginAccount") : null;
+        if (account != null) {
+            List<Product> results = catalogService.searchProductList(keyword);
+            LogUtils.recordLog(
+                    account.getUsername(),
+                    OperationType.SEARCH_PRODUCT,
+                    keyword,
+                    "搜索商品：关键词'" + keyword + "', 结果数量: " + results.size()
+            );
         }
 
         // 4. 转发到搜索结果页面

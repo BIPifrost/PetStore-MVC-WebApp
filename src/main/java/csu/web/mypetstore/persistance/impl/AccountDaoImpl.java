@@ -46,7 +46,7 @@ public class AccountDaoImpl implements AccountDao {
                     "ADDR2 = ?, CITY = ?, STATE = ?, ZIP = ?, COUNTRY = ?, PHONE = ? WHERE USERID = ?";
 
     private static final String UPDATE_PROFILE =
-            "UPDATE PROFILE SET LANGPREF = ?, FAVCATEGORY = ? WHERE USERID = ?";
+            "UPDATE PROFILE SET LANGPREF = ?, FAVCATEGORY = ?,MYLISTOPT = ?, BANNEROPT = ?  WHERE USERID = ?";
 
     private static final String UPDATE_SIGNON =
             "UPDATE SIGNON SET PASSWORD = ? WHERE USERNAME = ?";
@@ -222,7 +222,9 @@ public class AccountDaoImpl implements AccountDao {
             PreparedStatement preparedStatement = connection.prepareStatement(UPDATE_PROFILE);
             preparedStatement.setString(1, account.getLanguagePreference());
             preparedStatement.setString(2, account.getFavouriteCategoryId());
-            preparedStatement.setString(3, account.getUsername());
+            preparedStatement.setString(3, String.valueOf(account.isListOption()?1:0));
+            preparedStatement.setString(4, String.valueOf(account.isBannerOption()?1:0));
+            preparedStatement.setString(5, account.getUsername());
 
             preparedStatement.executeUpdate();
 

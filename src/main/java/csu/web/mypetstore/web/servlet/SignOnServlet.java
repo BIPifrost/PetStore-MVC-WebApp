@@ -2,6 +2,8 @@ package csu.web.mypetstore.web.servlet;
 
 import csu.web.mypetstore.domain.Account;
 import csu.web.mypetstore.domain.Product;
+import csu.web.mypetstore.domain.UserOperationLog;
+import csu.web.mypetstore.persistance.impl.UserOperationLogDaoImpl;
 import csu.web.mypetstore.service.AccountService;
 import csu.web.mypetstore.service.CatalogService;
 
@@ -23,6 +25,35 @@ public class SignOnServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        // 【新增】1. 图形验证码校验开始
+        String submittedCaptcha = req.getParameter("captchaInput"); // 获取用户输入的验证码
+        HttpSession session = req.getSession(false); // 尝试获取已有的 Session
+
+        if (session == null) {
+            // 如果 Session 不存在，可能是会话过期
+            req.setAttribute("signOnMsg", "会话已过期，请重新尝试。");
+            req.getRequestDispatcher(SIGN_ON_FORM).forward(req, resp);
+            return;
+        }
+
+        String storedCaptcha = (String) session.getAttribute("captcha_code"); // 获取 Session 中存储的正确验证码
+
+        // 校验图形验证码
+        if (submittedCaptcha == null || storedCaptcha == null || !submittedCaptcha.equalsIgnoreCase(storedCaptcha)) {
+
+            // 验证失败后应清除 Session 中的验证码，防止重试攻击
+            session.removeAttribute("captcha_code");
+
+            req.setAttribute("signOnMsg", "图形验证码错误，请重新输入。");
+            req.getRequestDispatcher(SIGN_ON_FORM).forward(req, resp);
+            return; // 阻止后续登录逻辑
+        }
+
+        // 验证成功后，立即清除 Session 中的图形码，防止被二次使用
+        session.removeAttribute("captcha_code");
+
+        // 【图形验证码校验结束】
+
         this.username = req.getParameter("username");
         this.password = req.getParameter("password");
 
@@ -39,16 +70,22 @@ public class SignOnServlet extends HttpServlet {
                 req.getRequestDispatcher(SIGN_ON_FORM).forward(req, resp);
             }else{
                 loginAccount.setPassword(null);
-                HttpSession session = req.getSession();
-                session.setAttribute("loginAccount", loginAccount);
+                HttpSession TrueSession = req.getSession();
+                TrueSession.setAttribute("loginAccount", loginAccount);
 
                 if(loginAccount.isListOption()) {
                     CatalogService catalogService = new CatalogService();
                     List<Product> myList = catalogService.getProductListByCategory(loginAccount.getFavouriteCategoryId());
-                    session.setAttribute("myList", myList);
+                    TrueSession.setAttribute("myList", myList);
                 }
 
                 resp.sendRedirect("mainForm");
+                // 假设登录成功后执行以下代码
+                UserOperationLog log = new UserOperationLog();
+                log.setUserId(loginAccount.getUsername());
+                log.setOperationType("LOGIN");
+                log.setDetails("用户登录系统");
+                new UserOperationLogDaoImpl().insertLog(log);
             }
         }
 

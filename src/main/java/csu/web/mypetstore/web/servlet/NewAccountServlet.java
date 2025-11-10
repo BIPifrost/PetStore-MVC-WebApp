@@ -18,6 +18,9 @@ public class NewAccountServlet extends HttpServlet {
     private static final String NEW_ACCOUNT_FORM = "/WEB-INF/jsp/account/newAccount.jsp";
     private static final String MAIN_FORM = "/WEB-INF/jsp/catalog/Main.jsp";
 
+    // 【新增】验证码有效时间：5 分钟（毫秒）
+    private static final long EXPIRATION_TIME = 5 * 60 * 1000;
+
     private String username;
     private String password;
     private String repeatedPassword;
@@ -55,6 +58,53 @@ public class NewAccountServlet extends HttpServlet {
         String state = req.getParameter("state");
         String zip = req.getParameter("zip");
         String country = req.getParameter("country");
+        String submittedCode = req.getParameter("verificationCode");
+
+        // 不自动创建新Session，只检查已存在的 Session
+        HttpSession session = req.getSession(false);
+
+        if (session == null) {
+            req.setAttribute("newAccountMsg", "会话已过期，请重新填写。");
+            req.getRequestDispatcher(NEW_ACCOUNT_FORM).forward(req, resp);
+            return; // 阻止注册
+        }
+
+        // 从 Session 中取出存储的信息
+        String storedCode = (String) session.getAttribute("verification_code");
+        String storedEmail = (String) session.getAttribute("email_to_verify");
+        Long timestamp = (Long) session.getAttribute("code_timestamp");
+
+        // 检查是否已发送验证码或用户是否输入
+        if (storedCode == null || timestamp == null || submittedCode == null || submittedCode.trim().isEmpty()) {
+            req.setAttribute("newAccountMsg", "请先输入验证码并点击发送验证码。");
+            req.getRequestDispatcher(NEW_ACCOUNT_FORM).forward(req, resp);
+            return; // 阻止注册
+        }
+
+        // 1. 检查验证码是否过期
+        if (System.currentTimeMillis() - timestamp > EXPIRATION_TIME) {
+            // 清除过期的验证码
+            session.removeAttribute("verification_code");
+            session.removeAttribute("code_timestamp");
+            session.removeAttribute("email_to_verify");
+
+            req.setAttribute("newAccountMsg", "验证码已过期，请重新获取。");
+            req.getRequestDispatcher(NEW_ACCOUNT_FORM).forward(req, resp);
+            return; // 阻止注册
+        }
+
+        // 2. 检查验证码和邮箱是否匹配
+        // 验证码不匹配 或 注册邮箱与发送验证码的邮箱不一致
+        if (!submittedCode.equals(storedCode) || !email.equals(storedEmail)) {
+            req.setAttribute("newAccountMsg", "验证码不正确或邮箱不匹配，请检查。");
+            req.getRequestDispatcher(NEW_ACCOUNT_FORM).forward(req, resp);
+            return; // 阻止注册
+        }
+
+        // 验证成功：清除 Session 中的验证信息，防止被二次使用
+        session.removeAttribute("verification_code");
+        session.removeAttribute("code_timestamp");
+        session.removeAttribute("email_to_verify");
 
         // 获取偏好设置
         String languagePreference = req.getParameter("languagePreference");
@@ -107,14 +157,14 @@ public class NewAccountServlet extends HttpServlet {
                 // 注册成功，自动登录
                 newAccount.setPassword(null);
 
-                HttpSession session = req.getSession();
+                HttpSession newsession = req.getSession();
                 session.setAttribute("loginAccount", newAccount);
 
                 // 如果用户启用了收藏列表，则加载
                 if (newAccount.isListOption()) {
                     CatalogService catalogService = new CatalogService();
                     List<Product> myList = catalogService.getProductListByCategory(newAccount.getFavouriteCategoryId());
-                    session.setAttribute("myList", myList);
+                    newsession.setAttribute("myList", myList);
                 }
 
                 resp.sendRedirect("mainForm");
