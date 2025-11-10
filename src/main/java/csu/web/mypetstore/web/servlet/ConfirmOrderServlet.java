@@ -2,10 +2,7 @@ package csu.web.mypetstore.web.servlet;
 
 import csu.web.mypetstore.domain.*;
 import csu.web.mypetstore.persistance.*;
-import csu.web.mypetstore.persistance.impl.ItemDaoImpl;
-import csu.web.mypetstore.persistance.impl.LineItemDaoImpl;
-import csu.web.mypetstore.persistance.impl.OrderDaoImpl;
-import csu.web.mypetstore.persistance.impl.SequenceDaoImpl;
+import csu.web.mypetstore.persistance.impl.*;
 import csu.web.mypetstore.service.AccountService;
 import csu.web.mypetstore.service.OrderService;
 
@@ -19,6 +16,7 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.Date;
 import java.util.Iterator;
 
 public class ConfirmOrderServlet extends HttpServlet {
@@ -36,6 +34,9 @@ public class ConfirmOrderServlet extends HttpServlet {
     private ItemDao itemDao;
     private AccountService accountService;
     private OrderService orderService;
+    private CartItemDao cartItemDao=new CartItemDaoImpl();
+    private  CartDao cartDao=new CartDaoImpl();
+
 
     @Override
     public void init() {
@@ -131,7 +132,6 @@ public class ConfirmOrderServlet extends HttpServlet {
             throws ServletException, IOException {
         HttpSession session = request.getSession();
         Account account = (Account) session.getAttribute("loginAccount");
-        Cart cart = (Cart) session.getAttribute("cart");
 
         if (account == null) {
             session.setAttribute("message", "You must sign on before attempting to check out. Please sign on and try checking out again.");
@@ -140,38 +140,48 @@ public class ConfirmOrderServlet extends HttpServlet {
         }
 
         Order order = (Order) session.getAttribute("order");
-
         Connection conn = null;
+
         try {
             conn = DBUtil.getConnection();
             conn.setAutoCommit(false);
 
-            // 获取订单ID（适配SequenceDao无getNextId方法）
+            // 获取订单ID
             int orderId = getNextId("ordernum", conn);
             order.setOrderId(orderId);
-
-//            // 更新库存
-//            for (CartItem cartItem : cart.getCartItemList()) {
-//                String itemId = cartItem.getItem().getItemId();
-//                Integer quantity = cartItem.getQuantity();
-//                Map<String, Object> param = new HashMap<>(2);
-//                param.put("itemId", itemId);
-//                param.put("increment", quantity);
-//                itemDao.updateInventoryQuantity(param, conn);
-//            }
 
             // 插入订单信息
             orderService.insertOrder(order);
 
+            // 清空整个购物车
+            String username = account.getUsername();
+            Cart cart = cartDao.getCartByUserId(username);
+            if (cart != null) {
+                // 删除购物车中的所有商品项
+                for (CartItem cartItem : cart.getCartItemList()) {
+                    cartItemDao.deleteCartItem(cartItem.getCartItemId());
+                }
+
+                // 清空购物车对象（不需要设置subTotal和numberOfItems）
+                // 因为它们是计算属性，清空itemList后会自动更新
+                cart.getCartItemList().clear();
+
+                // 更新购物车（如果需要记录更新时间等）
+                cart.setUpdatedTime(new Date()); // 设置更新时间
+                cartDao.updateCart(cart);
+
+                // 更新session中的购物车
+                session.setAttribute("cart", cart);
+            }
+
             conn.commit();
-            // 清空购物车（适配Cart无clear方法）
-            clearCart(cart);
+
+            // 设置成功信息并跳转到订单查看页面
             session.setAttribute("order", order);
             session.setAttribute("message", "Thank you, your order has been submitted.");
             request.getRequestDispatcher(VIEW_ORDER).forward(request, response);
 
         } catch (SQLException e) {
-            // 事务回滚（适配DBUtil无rollback方法）
             if (conn != null) {
                 try {
                     conn.rollback();
