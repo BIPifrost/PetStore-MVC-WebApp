@@ -5,6 +5,7 @@ import csu.web.mypetstore.persistance.*;
 import csu.web.mypetstore.persistance.impl.*;
 import csu.web.mypetstore.service.AccountService;
 import csu.web.mypetstore.service.OrderService;
+import csu.web.mypetstore.util.LogUtils;
 
 
 import javax.servlet.ServletException;
@@ -152,6 +153,14 @@ public class ConfirmOrderServlet extends HttpServlet {
 
             // 插入订单信息
             orderService.insertOrder(order);
+
+            // 订单创建成功后
+            LogUtils.recordLog(
+                    account.getUsername(),
+                    OperationType.CREATE_ORDER,
+                    String.valueOf(orderId),
+                    "创建订单：ID=" + orderId + "，总金额=" + order.getTotalPrice()
+            );
 
             // 清空整个购物车
             String username = account.getUsername();
