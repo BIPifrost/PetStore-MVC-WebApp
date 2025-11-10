@@ -30,7 +30,7 @@
 
     <input type="submit" value="Save Account Information" />
   </form>
-  <a href="ListOrder">My Orders</a>
+  <a href="listOrder">My Orders</a>
 </div>
 
 <%@ include file="../common/bottom.jsp"%>

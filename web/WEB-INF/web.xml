@@ -101,7 +101,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>NewOrderFormServlet</servlet-name>
-        <url-pattern>/NewOrderForm</url-pattern>
+        <url-pattern>/newOrderForm</url-pattern>
     </servlet-mapping>
 
     <servlet>
@@ -110,7 +110,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>ConfirmOrderServlet</servlet-name>
-        <url-pattern>/ConfirmOrder</url-pattern>
+        <url-pattern>/confirmOrder</url-pattern>
     </servlet-mapping>
 
     <servlet>
@@ -119,7 +119,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>ViewOrderServlet</servlet-name>
-        <url-pattern>/ViewOrder</url-pattern>
+        <url-pattern>/viewOrder</url-pattern>
     </servlet-mapping>
 
     <servlet>
@@ -128,7 +128,7 @@
     </servlet>
     <servlet-mapping>
         <servlet-name>ListOrderServlet</servlet-name>
-        <url-pattern>/ListOrder</url-pattern>
+        <url-pattern>/listOrder</url-pattern>
     </servlet-mapping>
 
     <servlet>

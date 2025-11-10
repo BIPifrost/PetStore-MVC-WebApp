@@ -16,7 +16,7 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
 public class ViewOrderServlet extends HttpServlet {
-    private static final String VIEW_ORDER = "/WEB-INF/jsp/order/ViewOrder.jsp";
+    private static final String VIEW_ORDER = "/WEB-INF/jsp/order/viewOrder.jsp";
     private static final String ERROR_PAGE = "/WEB-INF/jsp/common/error.jsp";
     private static final String SIGNON_FORM = "/signonForm";
 

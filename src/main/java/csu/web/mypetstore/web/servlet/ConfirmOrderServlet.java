@@ -23,12 +23,12 @@ import java.util.Iterator;
 
 public class ConfirmOrderServlet extends HttpServlet {
 
-    private static final String NEW_ORDER_FORM = "/WEB-INF/jsp/order/NewOrderForm.jsp";
+    private static final String NEW_ORDER_FORM = "/WEB-INF/jsp/order/newOrderForm.jsp";
     private static final String ERROR_PAGE = "/WEB-INF/jsp/common/error.jsp";
-    private static final String VIEW_ORDER = "/WEB-INF/jsp/order/ViewOrder.jsp";
+    private static final String VIEW_ORDER = "/WEB-INF/jsp/order/viewOrder.jsp";
     private static final String SIGNON_FORM = "/signonForm";
-    private static final String CONFIRM_ORDER = "/WEB-INF/jsp/order/ConfirmOrder.jsp";
-    private static final String SHIPPING_FORM = "/WEB-INF/jsp/order/ShippingForm.jsp";
+    private static final String CONFIRM_ORDER = "/WEB-INF/jsp/order/confirmOrder.jsp";
+    private static final String SHIPPING_FORM = "/WEB-INF/jsp/order/shippingForm.jsp";
 
     private OrderDao orderDao;
     private LineItemDao lineItemDao;

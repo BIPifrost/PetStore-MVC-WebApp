@@ -12,7 +12,7 @@
     <c:forEach var="order" items="${orderList}">
         <tr>
             <td>
-                <a href="ViewOrder?orderId=${order.orderId}">
+                <a href="viewOrder?orderId=${order.orderId}">
                         ${order.orderId}
                 </a>
             </td>

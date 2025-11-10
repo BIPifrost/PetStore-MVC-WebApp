@@ -17,7 +17,7 @@ import java.io.IOException;
 import java.util.List;
 
 public class ListOrderServlet extends HttpServlet {
-    private static final String LIST_ORDERS = "/WEB-INF/jsp/order/ListOrder.jsp";
+    private static final String LIST_ORDERS = "/WEB-INF/jsp/order/listOrder.jsp";
     private static final String SIGNON_FORM = "/signonForm";
     private static final String ERROR_PAGE = "/WEB-INF/jsp/common/error.jsp";
 

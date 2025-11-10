@@ -1,7 +1,7 @@
 <%@ include file="../common/top.jsp"%>
 
 <div id="Catalog">
-    <form action="NewOrderForm" method="post">
+    <form action="newOrderForm" method="post">
         <input type="hidden" name="action" value="newOrder"/>
 
         <table class="formTable">

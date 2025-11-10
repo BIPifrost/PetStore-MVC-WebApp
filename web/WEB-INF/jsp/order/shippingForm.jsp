@@ -1,7 +1,7 @@
 <%@ include file="../common/top.jsp"%>
 
 <div id="Catalog">
-    <form action="ConfirmOrder" method="post">
+    <form action="confirmOrder" method="post">
 
     <table>
         <tr>
