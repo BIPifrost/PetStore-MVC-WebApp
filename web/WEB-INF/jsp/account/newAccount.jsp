@@ -12,31 +12,38 @@
             <tr>
                 <td>User ID:</td>
                 <td>
-                    <input type="text" name="username" />
+                    <input type="text" name="username" required/>
                 </td>
             </tr>
             <tr>
                 <td>New password:</td>
                 <td>
-                    <input type="text" name="password" />
+                    <input type="text" name="password" required/>
                 </td>
             </tr>
             <tr>
                 <td>Repeat password:</td>
                 <td>
-                    <input type="text" name="repeatedPassword" />
+                    <input type="text" name="repeatedPassword" required/>
+                </td>
+            </tr>
+            <tr>
+                <td>Email:</td>
+                <td>
+                    <input type="text" id="emailInput" name="email" size="40" value="${sessionScope.loginAccount.email}" required/>
+                </td>
+            </tr>
+            <tr>
+                <td>Verification code:</td>
+                <td>
+                    <input type="text" name="verificationCode" size="15" placeholder="verification code" required />
+                    <button type="button" id="sendCodeButton" onclick="sendVerificationCode()">Send VerificationCode</button>
                 </td>
             </tr>
         </table>
 
         <%@ include file="accountInfo.jsp"%>
 
-        <table>
-            <tr>
-                <td>Vertification Code:</td>
-                <td><input type="text" name="verificationCode" size="6" placeholder="Input the Vertification Code" required /></td>
-            </tr>
-        </table>
         <input type="submit" value="Save Account Information" />
     </form>
 </div>
@@ -64,7 +71,7 @@
     function sendVerificationCode() {
         var email = document.getElementById("emailInput").value;
         if (!email) {
-            alert("input the email");
+            alert("Input the Email！");
             return;
         }
 

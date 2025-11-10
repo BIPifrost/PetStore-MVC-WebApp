@@ -22,7 +22,7 @@
         <input type="submit" value="Login">
     </form>
     Need a username and password?
-    <a href="newAccount">Register Now!</a>
+    <a href="${pageContext.request.contextPath}/newAccount">Register Now!</a>
 
 </div>
 

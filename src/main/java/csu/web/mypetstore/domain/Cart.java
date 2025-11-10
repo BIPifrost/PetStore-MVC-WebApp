@@ -114,4 +114,8 @@ public class Cart implements Serializable {
     public void setUpdatedTime(Date updatedTime) {
         this.updatedTime = updatedTime;
     }
+
+    public boolean isEmpty() {
+        return itemList.isEmpty();
+    }
 }

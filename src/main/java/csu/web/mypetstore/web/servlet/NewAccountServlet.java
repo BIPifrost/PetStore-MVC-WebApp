@@ -35,6 +35,7 @@ public class NewAccountServlet extends HttpServlet {
         req.setAttribute("languages", LANGUAGE_LIST);
         req.setAttribute("categories", CATEGORY_LIST);
 
+        System.out.println(111);
         // 显示注册表单页面
         req.getRequestDispatcher(NEW_ACCOUNT_FORM).forward(req, resp);
     }
