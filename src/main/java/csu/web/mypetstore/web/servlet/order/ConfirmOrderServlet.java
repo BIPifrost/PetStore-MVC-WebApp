@@ -1,4 +1,4 @@
-package csu.web.mypetstore.web.servlet;
+package csu.web.mypetstore.web.servlet.order;
 
 import csu.web.mypetstore.domain.*;
 import csu.web.mypetstore.persistance.*;
@@ -9,7 +9,6 @@ import csu.web.mypetstore.util.LogUtils;
 
 
 import javax.servlet.ServletException;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;

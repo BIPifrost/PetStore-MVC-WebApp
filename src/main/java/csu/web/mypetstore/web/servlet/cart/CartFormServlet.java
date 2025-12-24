@@ -1,4 +1,4 @@
-package csu.web.mypetstore.web.servlet;
+package csu.web.mypetstore.web.servlet.cart;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

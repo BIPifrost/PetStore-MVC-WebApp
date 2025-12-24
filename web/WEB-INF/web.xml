@@ -7,7 +7,7 @@
 
     <servlet>
         <servlet-name>MainFormServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.MainFormServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.catalog.MainFormServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>MainFormServlet</servlet-name>
@@ -16,7 +16,7 @@
 
     <servlet>
         <servlet-name>SearchProductServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.SearchProductServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.catalog.SearchProductServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>SearchProductServlet</servlet-name>
@@ -25,7 +25,7 @@
 
     <servlet>
         <servlet-name>CategoryFormServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.CategoryFormServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.catalog.CategoryFormServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>CategoryFormServlet</servlet-name>
@@ -34,7 +34,7 @@
 
     <servlet>
         <servlet-name>ProductFormServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.ProductFormServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.catalog.ProductFormServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ProductFormServlet</servlet-name>
@@ -43,7 +43,7 @@
 
     <servlet>
         <servlet-name>ItemFormServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.ItemFormServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.catalog.ItemFormServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ItemFormServlet</servlet-name>
@@ -52,7 +52,7 @@
 
     <servlet>
         <servlet-name>CartFormServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.CartFormServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.cart.CartFormServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>CartFormServlet</servlet-name>
@@ -61,7 +61,7 @@
 
     <servlet>
         <servlet-name>AddItemToCartServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.AddItemToCartServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.cart.AddItemToCartServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>AddItemToCartServlet</servlet-name>
@@ -70,7 +70,7 @@
 
     <servlet>
         <servlet-name>UpdateCartServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.UpdateCartServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.cart.UpdateCartServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>UpdateCartServlet</servlet-name>
@@ -79,7 +79,7 @@
 
     <servlet>
         <servlet-name>RemoveCartItemServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.RemoveCartItemServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.cart.RemoveCartItemServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>RemoveCartItemServlet</servlet-name>
@@ -88,7 +88,7 @@
 
     <servlet>
         <servlet-name>SignOnFormServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.SignOnFormServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.account.SignOnFormServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>SignOnFormServlet</servlet-name>
@@ -97,7 +97,7 @@
 
     <servlet>
         <servlet-name>NewOrderFormServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.NewOrderFormServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.order.NewOrderFormServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>NewOrderFormServlet</servlet-name>
@@ -106,7 +106,7 @@
 
     <servlet>
         <servlet-name>ConfirmOrderServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.ConfirmOrderServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.order.ConfirmOrderServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ConfirmOrderServlet</servlet-name>
@@ -115,7 +115,7 @@
 
     <servlet>
         <servlet-name>ViewOrderServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.ViewOrderServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.order.ViewOrderServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ViewOrderServlet</servlet-name>
@@ -124,7 +124,7 @@
 
     <servlet>
         <servlet-name>ListOrderServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.ListOrderServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.order.ListOrderServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>ListOrderServlet</servlet-name>
@@ -133,7 +133,7 @@
 
     <servlet>
         <servlet-name>SignOnServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.SignOnServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.account.SignOnServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>SignOnServlet</servlet-name>
@@ -142,7 +142,7 @@
 
     <servlet>
         <servlet-name>NewAccountServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.NewAccountServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.account.NewAccountServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>NewAccountServlet</servlet-name>
@@ -151,7 +151,7 @@
 
     <servlet>
         <servlet-name>EditAccountServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.EditAccountServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.account.EditAccountServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>EditAccountServlet</servlet-name>
@@ -160,7 +160,7 @@
 
     <servlet>
         <servlet-name>SignOffServlet</servlet-name>
-        <servlet-class>csu.web.mypetstore.web.servlet.SignOffServlet</servlet-class>
+        <servlet-class>csu.web.mypetstore.web.servlet.account.SignOffServlet</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>SignOffServlet</servlet-name>

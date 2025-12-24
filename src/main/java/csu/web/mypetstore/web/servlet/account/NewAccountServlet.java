@@ -1,4 +1,4 @@
-package csu.web.mypetstore.web.servlet;
+package csu.web.mypetstore.web.servlet.account;
 
 import csu.web.mypetstore.domain.Account;
 import csu.web.mypetstore.domain.Product;
