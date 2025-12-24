@@ -15,7 +15,7 @@ public class CheckUsernameServlet extends HttpServlet {
         String username = req.getParameter("username");
         resp.setContentType("text/plain;charset=utf-8");
 
-        // TODO: 检查用户名是否已存在
+        // 检查用户名是否已存在
         if (username == null || username.trim().isEmpty()) {
             resp.getWriter().write(""); // 用户名为空时不提示
             return;

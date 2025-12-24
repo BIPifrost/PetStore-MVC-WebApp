@@ -46,6 +46,15 @@
                 <input type="text" name="keyword" size="14" />
                 <input type="submit" value="Search" />
             </form>
+            <div id="productAutoComplete" >
+                <ul id="productAutoList">
+                    <li class="productAutoItem">Amazon Parrot</li>
+                    <li class="productAutoItem">Golden Retriever</li>
+                    <li class="productAutoItem">Labrador Retriever</li>
+                    <li class="productAutoItem">Labrador Retriever</li>
+                    <li class="productAutoItem">Labrador Retriever</li>
+                </ul>
+            </div>
         </div>
     </div>
 

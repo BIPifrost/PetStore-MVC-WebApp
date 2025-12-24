@@ -327,3 +327,35 @@ body>#Banner {
     font-size: 14px;
     color: red;
 }
+
+#productAutoComplete{
+    position: relative;
+    background: #e2e2e2;
+    border: 1px solid white;
+    border-radius: 3px;
+    overflow: hidden;
+    top: -25px;
+    left: 19px;
+    width: 126px;
+    display: none;
+}
+
+#productAutoList{
+    margin: 0;
+    padding: 0;
+}
+
+.productAutoItem{
+    list-style: none;
+    padding: 5px;
+    border-bottom: 1px solid #ccc;
+    font-size: 12px;
+    height: 20px;
+    line-height: 20px;
+    color: #005e21;
+    cursor: pointer;
+}
+
+.productAutoItem:hover{
+    background: #ccc;
+}
