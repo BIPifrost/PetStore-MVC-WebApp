@@ -166,4 +166,13 @@
         <servlet-name>SignOffServlet</servlet-name>
         <url-pattern>/signoff</url-pattern>
     </servlet-mapping>
+
+    <servlet>
+        <servlet-name>CheckUsernameServlet</servlet-name>
+        <servlet-class>csu.web.mypetstore.web.servlet.account.CheckUsernameServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CheckUsernameServlet</servlet-name>
+        <url-pattern>/checkUsername</url-pattern>
+    </servlet-mapping>
 </web-app>

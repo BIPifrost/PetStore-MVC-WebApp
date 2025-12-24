@@ -12,13 +12,14 @@
             <tr>
                 <td>User ID:</td>
                 <td>
-                    <input type="text" name="username" required/>
+                    <input type="text" name="username" id="usernameInput" required/>
+                    <span id="feedback"></span>
                 </td>
             </tr>
             <tr>
                 <td>New password:</td>
                 <td>
-                    <input type="text" name="password" required/>
+                    <input type="text" name="password" id="passwordInput" required/>
                 </td>
             </tr>
             <tr>
@@ -47,6 +48,8 @@
         <input type="submit" value="Save Account Information" />
     </form>
 </div>
+
+<script src="js/check-username.js"></script>
 
 <script>
     var countdown = 60; // 倒计时 60 秒

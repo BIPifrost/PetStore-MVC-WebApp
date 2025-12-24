@@ -321,3 +321,9 @@ body>#Banner {
     background-color:#ccc;
     text-align:left;
 }
+
+#feedback{
+    margin-left: 10px;
+    font-size: 14px;
+    color: red;
+}
