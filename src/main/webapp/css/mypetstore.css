@@ -328,14 +328,23 @@ body>#Banner {
     color: red;
 }
 
-#productAutoComplete{
+#SearchContent{
     position: relative;
+    display: inline-block;
+    line-height: normal;
+    vertical-align: middle;
+}
+
+#productAutoComplete{
+    position: absolute;
     background: #e2e2e2;
-    border: 1px solid white;
-    border-radius: 3px;
-    overflow: hidden;
-    top: -25px;
-    left: 19px;
+    border: 1px solid #ccc;
+    border-top: none;
+    border-radius: 0 0 3px 3px;
+    overflow-y: auto;
+    max-height: 200px;
+    top: 100%;
+    left: 0;
     width: 126px;
     display: none;
 }
@@ -343,17 +352,19 @@ body>#Banner {
 #productAutoList{
     margin: 0;
     padding: 0;
+    list-style: none;
 }
 
 .productAutoItem{
-    list-style: none;
-    padding: 5px;
-    border-bottom: 1px solid #ccc;
+    padding: 5px 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
     font-size: 12px;
-    height: 20px;
-    line-height: 20px;
-    color: #005e21;
+    color: #333;
     cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .productAutoItem:hover{
