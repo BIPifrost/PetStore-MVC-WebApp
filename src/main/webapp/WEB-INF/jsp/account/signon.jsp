@@ -13,7 +13,7 @@
         <p>
             Vertification Code:
             <input type="text" name="captchaInput" size="6" placeholder="input the code" required
-                   style="width: 80px; margin-right: 5px;"/>
+                   style="width: 100px; margin-right: 5px;"/>
 
             <img id="captchaImg" src="captchaImage"
                  onclick="this.src='captchaImage?' + new Date().getTime()"

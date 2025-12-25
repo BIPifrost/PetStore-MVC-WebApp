@@ -7,8 +7,8 @@
 <html>
 <head>
     <title>MyPetStore</title>
-    <link rel="StyleSheet" href="css/mypetstore.css" type="text/css"
-          media="screen" />
+    <link rel="StyleSheet" href="css/mypetstore.css" type="text/css" media="screen" />
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
 </head>
 
 <body>
@@ -43,7 +43,7 @@
         <div id="SearchContent">
             <form action="searchForm" method="post">
                 <input type="hidden" name="searchProducts" value="true" />
-                <input type="text" name="keyword" size="14" />
+                <input type="text" name="keyword" size="14" id="keyword" />
                 <input type="submit" value="Search" />
             </form>
             <div id="productAutoComplete" >

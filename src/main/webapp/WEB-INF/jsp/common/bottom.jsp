@@ -14,5 +14,7 @@
     </div>
 
 </div>
+
+<script src="js/productAutoComplete.js"></script>
 </body>
 </html>
