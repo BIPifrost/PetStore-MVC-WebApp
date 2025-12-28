@@ -21,6 +21,6 @@ public class ProductAutoCompleteServlet extends HttpServlet {
         String result = JSON.toJSONString(productList);
 
         resp.setContentType("text/json;charset=UTF-8");
-        resp.getWriter().write(productList.toString());
+        resp.getWriter().write(result);
     }
 }

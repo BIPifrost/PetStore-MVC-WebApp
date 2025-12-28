@@ -1,8 +1,11 @@
 package csu.web.mypetstore.web.servlet.account;
 
 import csu.web.mypetstore.domain.Account;
+import csu.web.mypetstore.domain.Cart;
 import csu.web.mypetstore.domain.Product;
 import csu.web.mypetstore.domain.UserOperationLog;
+import csu.web.mypetstore.persistance.CartDao;
+import csu.web.mypetstore.persistance.impl.CartDaoImpl;
 import csu.web.mypetstore.persistance.impl.UserOperationLogDaoImpl;
 import csu.web.mypetstore.service.AccountService;
 import csu.web.mypetstore.service.CatalogService;
@@ -72,6 +75,15 @@ public class SignOnServlet extends HttpServlet {
                 loginAccount.setPassword(null);
                 HttpSession TrueSession = req.getSession();
                 TrueSession.setAttribute("loginAccount", loginAccount);
+
+                CartDao cartDao = new CartDaoImpl();
+                Cart userCart = cartDao.getCartByUserId(loginAccount.getUsername());
+                if (userCart == null) {
+                    userCart = new Cart();
+                    userCart.setUserId(loginAccount.getUsername());
+                    cartDao.saveCart(userCart); // 保存到数据库
+                }
+                TrueSession.setAttribute("cart", userCart); // 存入Session
 
                 if(loginAccount.isListOption()) {
                     CatalogService catalogService = new CatalogService();
