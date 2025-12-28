@@ -131,6 +131,33 @@
         <url-pattern>/listOrder</url-pattern>
     </servlet-mapping>
 
+    <!-- 配置OrderEntryServlet（单页入口） -->
+    <servlet>
+        <!-- Servlet名称（自定义，建议与类名一致） -->
+        <servlet-name>OrderEntryServlet</servlet-name>
+        <!-- 全限定类名：包名+类名（必须准确，否则找不到类） -->
+        <servlet-class>csu.web.mypetstore.web.servlet.order.OrderEntryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <!-- 与上方servlet-name一致 -->
+        <servlet-name>OrderEntryServlet</servlet-name>
+        <!-- 访问路径（对应原@WebServlet的路径） -->
+        <url-pattern>/orderEntry</url-pattern>
+    </servlet-mapping>
+
+
+    <!-- 配置OrderAjaxServlet（AJAX提交） -->
+    <servlet>
+        <servlet-name>OrderAjaxServlet</servlet-name>
+        <servlet-class>csu.web.mypetstore.web.servlet.order.OrderAjaxServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>OrderAjaxServlet</servlet-name>
+        <!-- 访问路径（对应原@WebServlet的路径） -->
+        <url-pattern>/orderAjaxSubmit</url-pattern>
+    </servlet-mapping>
+
+
     <servlet>
         <servlet-name>SignOnServlet</servlet-name>
         <servlet-class>csu.web.mypetstore.web.servlet.account.SignOnServlet</servlet-class>
