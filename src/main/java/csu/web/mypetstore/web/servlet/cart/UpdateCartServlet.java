@@ -31,12 +31,18 @@ public class UpdateCartServlet extends HttpServlet {
             return;
         }
 
-        Cart cart = cartDao.getCartByUserId(account.getUsername());
+        // 核心修改：优先用Session中的Cart（而非从数据库重新查）
+        Cart cart = (Cart) session.getAttribute("cart");
+        // 兜底：Session中无Cart时，再从数据库查
         if (cart == null) {
-            req.getRequestDispatcher(CART_FORM).forward(req, resp);
-            return;
+            cart = cartDao.getCartByUserId(account.getUsername());
+            if (cart == null) {
+                req.getRequestDispatcher(CART_FORM).forward(req, resp);
+                return;
+            }
         }
 
+        // 遍历更新购物车项（逻辑不变，仅数据源改为Session的Cart）
         Iterator<CartItem> cartItems = cart.getAllCartItems();
         while (cartItems.hasNext()) {
             CartItem cartItem = cartItems.next();
@@ -46,11 +52,11 @@ public class UpdateCartServlet extends HttpServlet {
                 int quantity = Integer.parseInt(quantityString);
 
                 if (quantity < 1) {
-                    // 数量小于1则删除
+                    // 数量小于1则删除（内存+数据库）
                     cartItems.remove();
                     cartItemDao.deleteCartItem(cartItem.getCartItemId());
                 } else {
-                    // 更新数量
+                    // 更新数量（内存+数据库）
                     cartItem.setQuantity(quantity);
                     cartItemDao.updateCartItem(cartItem);
                 }
@@ -59,8 +65,9 @@ public class UpdateCartServlet extends HttpServlet {
             }
         }
 
+        // 同步更新数据库和Session
         cartDao.updateCart(cart);
-        session.setAttribute("cart", cart);
+        session.setAttribute("cart", cart); // 强制刷新Session
         req.getRequestDispatcher(CART_FORM).forward(req, resp);
     }
 }
