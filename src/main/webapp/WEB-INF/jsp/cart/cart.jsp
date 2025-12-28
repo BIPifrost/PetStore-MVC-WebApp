@@ -80,7 +80,7 @@
         </form>
 
         <c:if test="${not empty sessionScope.cart and sessionScope.cart.numberOfItems > 0}">
-            <a href="newOrderForm" class="Button">Proceed to Checkout</a>
+            <a href="orderEntry" class="Button">Proceed to Checkout</a>
         </c:if>
     </div>
 

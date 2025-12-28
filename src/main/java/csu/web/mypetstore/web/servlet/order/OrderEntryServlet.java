@@ -21,7 +21,7 @@ public class OrderEntryServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         HttpSession session = req.getSession();
 
-        // 1. 验证登录状态
+        //验证登录状态
         Account account = (Account) session.getAttribute("loginAccount");
         if (account == null) {
             session.setAttribute("message", "Please login first!");
@@ -29,7 +29,7 @@ public class OrderEntryServlet extends HttpServlet {
             return;
         }
 
-        // 2. 验证购物车
+        //验证购物车
         Cart cart = (Cart) session.getAttribute("cart");
         if (cart == null || cart.getCartItemList() == null || cart.getCartItemList().isEmpty()) {
             req.setAttribute("message", "Your cart is empty. Please add items to your cart before checkout.");
@@ -37,7 +37,7 @@ public class OrderEntryServlet extends HttpServlet {
             return;
         }
 
-        // 3. 初始化订单对象（如果不存在）
+        //初始化订单对象
         Order order = (Order) session.getAttribute("order");
         if (order == null) {
             order = new Order();
@@ -65,10 +65,8 @@ public class OrderEntryServlet extends HttpServlet {
             session.setAttribute("order", order);
         }
 
-        // 4. 传递当前日期
         req.setAttribute("currentDate", new Date());
 
-        // 5. 转发到订单页面
         req.getRequestDispatcher(ORDER_ENTRY_JSP).forward(req, resp);
     }
 }

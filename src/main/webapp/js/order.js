@@ -3,7 +3,6 @@ var needShipping = false;
 
 // 页面加载完成后初始化所有事件
 window.onload = function() {
-    // ========== 1. 核心：选项卡切换函数 ==========
     /**
      * 切换选项卡
      * @param {Number} tabNum - 要切换的选项卡号（1/2/3）
@@ -29,7 +28,6 @@ window.onload = function() {
         }
     }
 
-    // ========== 2. 表单验证函数 ==========
     // 验证tab1（支付&账单地址）
     function validateTab1() {
         var cardType = document.getElementById('cardType').value;
@@ -132,12 +130,12 @@ window.onload = function() {
 
     // ========== 3. 填充核对页数据 ==========
     function fillPreviewData() {
-        // 1. 填充支付信息
+        //填充支付信息
         document.getElementById('previewCardType').innerText = document.getElementById('cardType').value;
         document.getElementById('previewCreditCard').innerText = document.getElementById('creditCard').value + ' * Fake number!';
         document.getElementById('previewExpiryDate').innerText = document.getElementById('expiryDate').value;
 
-        // 2. 填充账单地址
+        //填充账单地址
         document.getElementById('previewBillToFirstName').innerText = document.getElementById('billToFirstName').value;
         document.getElementById('previewBillToLastName').innerText = document.getElementById('billToLastName').value;
         document.getElementById('previewBillAddress1').innerText = document.getElementById('billAddress1').value;
@@ -147,7 +145,7 @@ window.onload = function() {
         document.getElementById('previewBillZip').innerText = document.getElementById('billZip').value;
         document.getElementById('previewBillCountry').innerText = document.getElementById('billCountry').value;
 
-        // 3. 填充收货地址
+        //填充收货地址
         document.getElementById('previewShipToFirstName').innerText = document.getElementById('shipToFirstName').value;
         document.getElementById('previewShipToLastName').innerText = document.getElementById('shipToLastName').value;
         document.getElementById('previewShipAddress1').innerText = document.getElementById('shipAddress1').value;
@@ -159,7 +157,6 @@ window.onload = function() {
         document.getElementById('previewCourier').innerText = document.getElementById('courier').value;
     }
 
-    // ========== 4. 绑定表单内按钮事件 ==========
     // Tab1 → Tab2（Continue按钮）
     document.getElementById('btnTab1ToTab2').onclick = function() {
         if (validateTab1()) {
@@ -197,14 +194,12 @@ window.onload = function() {
         switchTab(2, true);
     };
 
-    // ========== 5. 确认订单（AJAX提交） ==========
     document.getElementById('btnSubmitOrder').onclick = function() {
         submitOrder();
     };
 
-    // ========== 6. AJAX提交订单核心逻辑 ==========
     function submitOrder() {
-        // 1. 构建JSON对象（与后端OrderFormData结构匹配）
+        //构建JSON对象与后端OrderFormData结构匹配
         var orderData = {
             // 支付信息
             cardType: document.getElementById('cardType').value,
@@ -231,18 +226,18 @@ window.onload = function() {
             courier: document.getElementById('courier').value
         };
 
-        // 2. 创建AJAX请求
+        //创建AJAX请求
         var xhr = new XMLHttpRequest();
         xhr.open('POST', ctxPath + '/orderAjaxSubmit', true); // 修正URL
         xhr.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
 
-        // 3. 监听响应
+        //监听响应
         xhr.onload = function() {
             if (xhr.status === 200) {
                 try {
                     var res = JSON.parse(xhr.responseText);
                     if (res.success) {
-                        alert('Order submitted successfully! Order ID: ' + res.orderId);
+                        //alert('Order submitted successfully! Order ID: ' + res.orderId);
                         window.location.href = ctxPath + '/viewOrder?orderId=' + res.orderId;
                     } else {
                         alert('Error: ' + res.msg);
@@ -256,12 +251,12 @@ window.onload = function() {
             }
         };
 
-        // 4. 监听错误
+        //监听错误
         xhr.onerror = function() {
             alert('Network error! Cannot submit order.');
         };
 
-        // 5. 发送JSON数据
+        //发送JSON数据
         xhr.send(JSON.stringify(orderData));
     }
 };
