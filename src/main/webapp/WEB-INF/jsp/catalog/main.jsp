@@ -164,6 +164,9 @@
         }
     }
     function hideCategoryInfo() {
+        if (xmlHttp && xmlHttp.readyState !== 4) {
+            xmlHttp.abort();
+        }
         var tooltip = document.getElementById("category-tooltip");
         tooltip.style.display = "none";
     }
