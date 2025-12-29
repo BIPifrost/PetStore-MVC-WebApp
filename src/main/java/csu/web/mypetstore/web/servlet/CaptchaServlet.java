@@ -31,15 +31,15 @@ public class CaptchaServlet extends HttpServlet {
         // 1.1 渐变背景
         GradientPaint gradient = new GradientPaint(
                 0, 0,
-                new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256)),
+                new Color(random.nextInt(100)+156, random.nextInt(100)+156, random.nextInt(100)+156),
                 WIDTH, HEIGHT,
-                new Color(random.nextInt(256), random.nextInt(256), random.nextInt(256))
+                new Color(random.nextInt(100)+156, random.nextInt(100)+156, random.nextInt(100)+156)
         );
         g.setPaint(gradient);
         g.fillRect(0, 0, WIDTH, HEIGHT);
 
         // 1.2 背景噪点（随机点）
-        for (int i = 0; i < 100; i++) { // 100个噪点
+        for (int i = 0; i < 20; i++) {
             g.setColor(new Color(random.nextInt(200), random.nextInt(200), random.nextInt(200)));
             g.fillRect(
                     random.nextInt(WIDTH),
@@ -51,7 +51,7 @@ public class CaptchaServlet extends HttpServlet {
         // 2. 绘制干扰线（曲线+交叉线）
         // 2.1 曲线干扰
         for (int i = 0; i < 3; i++) { // 3条曲线
-            g.setColor(new Color(random.nextInt(150) + 50, random.nextInt(150) + 50, random.nextInt(150) + 50));
+            g.setColor(new Color(random.nextInt(100) + 100, random.nextInt(100) + 100, random.nextInt(100) + 100));
             g.setStroke(new BasicStroke(2.0f)); // 线粗2px
             int x1 = random.nextInt(WIDTH / 2);
             int y1 = random.nextInt(HEIGHT);
@@ -87,14 +87,14 @@ public class CaptchaServlet extends HttpServlet {
 
             // 3.3 字符扭曲（旋转+缩放）
             AffineTransform transform = new AffineTransform();
-            // 旋转角度：-30°到30°之间
-            transform.rotate(Math.toRadians(random.nextInt(60) - 30), 15 + i * 25, 25);
-            // 缩放：0.8到1.2倍之间
-            transform.scale(0.8 + random.nextDouble() * 0.4, 0.8 + random.nextDouble() * 0.4);
+            // 旋转角度：-15°到15°之间
+            transform.rotate(Math.toRadians(random.nextInt(30) - 15), 15 + i * 25, 25);
+            // 缩放：0.95到1.05倍之间
+            transform.scale(0.95 + random.nextDouble() * 0.1, 0.95 + random.nextDouble() * 0.1);
             g.setTransform(transform);
 
             // 3.4 绘制字符（位置微调，避免重叠）
-            g.drawString(code, 15 + i * 25, 30 + random.nextInt(5) - 2); // 上下随机偏移
+            g.drawString(code, 15 + i * 25, 30 ); // 上下随机偏移
 
             // 重置变换，避免影响后续绘制
             g.setTransform(new AffineTransform());
