@@ -15,6 +15,15 @@
     </servlet-mapping>
 
     <servlet>
+        <servlet-name>CategoryAjaxServlet</servlet-name>
+        <servlet-class>csu.web.mypetstore.web.servlet.catalog.CategoryAjaxServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>CategoryAjaxServlet</servlet-name>
+        <url-pattern>/categoryAjax</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
         <servlet-name>SearchProductServlet</servlet-name>
         <servlet-class>csu.web.mypetstore.web.servlet.catalog.SearchProductServlet</servlet-class>
     </servlet>
