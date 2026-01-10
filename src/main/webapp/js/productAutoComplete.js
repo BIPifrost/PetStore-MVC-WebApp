@@ -1,6 +1,6 @@
 
 $(function (){
-    $('#keyword').on('mouseenter input focus', function () {
+    $('#keyword').on('mouseenter input', function () {
         var keyword = $(this).val();
         if (keyword !== '' && keyword!== null && keyword.length !== 0) {
             $.ajax({
