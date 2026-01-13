@@ -13,44 +13,6 @@ body {
     min-height: 100vh;
 }
 
-/*pre {*/
-/*    font-style: normal;*/
-/*    background-color: #FFFFFF;*/
-/*    white-space: pre*/
-/*}*/
-
-/*h1 {*/
-/*    margin: 1ex 0ex 1ex 0ex;*/
-/*    padding: 0ex;*/
-
-/*    line-height: 3ex;*/
-/*    font-weight: 900;*/
-/*    color: #666;*/
-/*}*/
-
-/*h2 {*/
-/*    margin: 2ex 0ex 1ex 0ex;*/
-/*    padding: 0ex;*/
-
-/*    line-height: 2ex;*/
-/*    font-weight: 700;*/
-/*    color: #444;*/
-/*}*/
-
-/*h3 {*/
-/*    margin: 1ex 0ex 1ex 0ex;*/
-/*    padding: 0ex;*/
-
-/*    line-height: 1.6ex;*/
-/*    font-weight: 700;*/
-/*    color: #222;*/
-/*}*/
-
-/*p {*/
-/*    margin: 0ex 0ex 0ex 0ex;*/
-/*    padding: 2ex;*/
-/*}*/
-
 img {
     border: 0;
 }

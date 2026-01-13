@@ -2,7 +2,7 @@ package csu.web.mypetstore.web.servlet.catalog;
 
 import csu.web.mypetstore.domain.*;
 import csu.web.mypetstore.service.CatalogService;
-import csu.web.mypetstore.util.LogUtils;
+import csu.web.mypetstore.persistance.LogUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

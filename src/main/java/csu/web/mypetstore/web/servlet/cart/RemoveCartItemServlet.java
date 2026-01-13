@@ -8,7 +8,7 @@ import csu.web.mypetstore.persistance.CartDao;
 import csu.web.mypetstore.persistance.CartItemDao;
 import csu.web.mypetstore.persistance.impl.CartDaoImpl;
 import csu.web.mypetstore.persistance.impl.CartItemDaoImpl;
-import csu.web.mypetstore.util.LogUtils;
+import csu.web.mypetstore.persistance.LogUtils;
 
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;

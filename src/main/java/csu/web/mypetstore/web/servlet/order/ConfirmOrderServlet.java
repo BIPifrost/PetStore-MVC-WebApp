@@ -5,7 +5,7 @@ import csu.web.mypetstore.persistance.*;
 import csu.web.mypetstore.persistance.impl.*;
 import csu.web.mypetstore.service.AccountService;
 import csu.web.mypetstore.service.OrderService;
-import csu.web.mypetstore.util.LogUtils;
+import csu.web.mypetstore.persistance.LogUtils;
 
 
 import javax.servlet.ServletException;
