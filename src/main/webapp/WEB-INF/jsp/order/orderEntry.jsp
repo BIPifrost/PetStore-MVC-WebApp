@@ -24,7 +24,7 @@
 
 <div id="Catalog">
     <!-- 步骤导航（禁用，仅展示） -->
-    <div style="margin-bottom: 10px;">
+    <div style="margin-bottom: 10px;" class="order-header">
         <button  style="padding: 3px 10px; background: #eee;">1. 支付&账单地址</button>
         <button  style="padding: 3px 10px; background: #eee;">2. 收货地址</button>
         <button  style="padding: 3px 10px; background: #eee;">3. 订单核对</button>
@@ -56,35 +56,35 @@
                 <tr><th colspan="2">Billing Address</th></tr>
                 <tr>
                     <td>First Name:</td>
-                    <td><input type="text" name="billToFirstName" id="billToFirstName" value="${sessionScope.account.getFirstName()}" required /></td>
+                    <td><input type="text" name="billToFirstName" id="billToFirstName" value="${sessionScope.loginAccount.firstName}" required /></td>
                 </tr>
                 <tr>
                     <td>Last Name:</td>
-                    <td><input type="text" name="billToLastName" id="billToLastName" value="${sessionScope.account.getLastName()}" required/></td>
+                    <td><input type="text" name="billToLastName" id="billToLastName" value="${sessionScope.loginAccount.lastName}" required/></td>
                 </tr>
                 <tr>
                     <td>Address 1:</td>
-                    <td><input type="text" name="billAddress1" id="billAddress1" value="${sessionScope.account.getAddress1()}" required/></td>
+                    <td><input type="text" name="billAddress1" id="billAddress1" value="${sessionScope.loginAccount.address1}" required/></td>
                 </tr>
                 <tr>
                     <td>Address 2:</td>
-                    <td><input type="text" name="billAddress2" id="billAddress2" value="${sessionScope.account.getAddress2()}/></td>
+                    <td><input type="text" name="billAddress2" id="billAddress2" value="${sessionScope.loginAccount.address2}" /></td>
                 </tr>
                 <tr>
                     <td>City:</td>
-                    <td><input type="text" name="billCity" id="billCity" value="${sessionScope.account.getCity()}" required/></td>
+                    <td><input type="text" name="billCity" id="billCity" value="${sessionScope.loginAccount.city}" required/></td>
                 </tr>
                 <tr>
                     <td>State:</td>
-                    <td><input type="text" name="billState" id="billState" value="${sessionScope.account.getState()}"/ ></td>
+                    <td><input type="text" name="billState" id="billState" value="${sessionScope.loginAccount.state}"/ ></td>
                 </tr>
                 <tr>
                     <td>Zip:</td>
-                    <td><input type="text" name="billZip" id="billZip" value="${sessionScope.account.getZip()}" required/></td>
+                    <td><input type="text" name="billZip" id="billZip" value="${sessionScope.loginAccount.zip}" required/></td>
                 </tr>
                 <tr>
                     <td>Country:</td>
-                    <td><input type="text" name="billCountry" id="billCountry" value="${sessionScope.account.getCountry()}" required/></td>
+                    <td><input type="text" name="billCountry" id="billCountry" value="${sessionScope.loginAccount.country}" required/></td>
                 </tr>
                 <tr>
                     <td colspan="2">
@@ -93,8 +93,8 @@
                     </td>
                 </tr>
             </table>
-            <button type="button" class="Button" id="btnTab1ToTab2">Continue</button>
             <button type="button" class="Button" onclick="window.location.href='${pageContext.request.contextPath}/cartForm'">Back to Cart</button>
+            <button type="button" class="Button" id="btnTab1ToTab2">Continue</button>
         </form>
     </div>
 
@@ -266,7 +266,7 @@
                         <c:forEach var="cartItem" items="${cart.cartItemList}">
                             <tr>
                                 <td>
-                                    <a href="viewItem?itemId=${cartItem.item.itemId}">
+                                    <a href="itemForm?itemId=${cartItem.item.itemId}">
                                             ${cartItem.item.itemId}
                                     </a>
                                 </td>

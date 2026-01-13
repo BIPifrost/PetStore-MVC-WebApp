@@ -121,7 +121,7 @@
                     <c:forEach var="lineItem" items="${order.lineItems}">
                         <tr>
                             <td>
-                                <a href="${pageContext.request.contextPath}/item?itemId=${lineItem.item.itemId}">
+                                <a href="${pageContext.request.contextPath}/itemForm?itemId=${lineItem.item.itemId}">
                                         ${lineItem.item.itemId}
                                 </a>
                             </td>
