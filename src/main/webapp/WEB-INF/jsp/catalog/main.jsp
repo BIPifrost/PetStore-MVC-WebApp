@@ -1,40 +1,6 @@
 
 <%@ include file="../common/top.jsp"%>
 
-<style>
-    /* 悬浮窗样式 */
-    #category-tooltip {
-        position: absolute;
-        display: none; /* 默认隐藏 */
-        border: 1px solid #333;
-        background-color: #fff9e6; /* 淡黄色背景 */
-        padding: 10px;
-        width: 250px;
-        box-shadow: 3px 3px 5px rgba(0,0,0,0.3);
-        z-index: 1000;
-        border-radius: 5px;
-        font-family: Arial, sans-serif;
-        font-size: 12px;
-    }
-
-    #category-tooltip h4 {
-        margin: 0 0 5px 0;
-        color: #006400; /* 深绿色标题 */
-        border-bottom: 1px dashed #999;
-        padding-bottom: 3px;
-    }
-
-    #category-tooltip ul {
-        list-style-type: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    #category-tooltip li {
-        margin-bottom: 3px;
-    }
-</style>
-
 <div id="Welcome">
     <div id="WelcomeContent">
         <%--    <c:if test="${sessionScope.accountBean != null }">--%>

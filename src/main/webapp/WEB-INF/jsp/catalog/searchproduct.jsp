@@ -1,47 +1,5 @@
-<%--
-  Created by IntelliJ IDEA.
-  User: 17506
-  Date: 2025/11/5
-  Time: 15:12
-  To change this template use File | Settings | File Templates.
---%>
+
 <%@ include file="../common/top.jsp"%>
-
-
-<script src="[https://code.jquery.com/jquery-3.6.0.min.js](https://code.jquery.com/jquery-3.6.0.min.js)"></script>
-
-<style>
-    #product-tooltip {
-        position: absolute;
-        display: none; /* 默认隐藏 */
-        border: 1px solid #ccc;
-        background-color: #fff;
-        padding: 15px;
-        box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
-        z-index: 1000; /* 保证在最上层 */
-        width: 250px;
-        border-radius: 5px;
-        font-size: 14px;
-        line-height: 1.5;
-    }
-
-    /* 悬浮窗内标题样式 */
-    #product-tooltip .tooltip-title {
-        font-weight: bold;
-        color: #333;
-        margin-bottom: 5px;
-        font-size: 16px;
-        border-bottom: 1px solid #eee;
-        padding-bottom: 5px;
-    }
-
-    #product-tooltip .tooltip-price {
-        color: green;
-        font-weight: bold;
-        margin-top: 5px;
-    }
-</style>
-
 
 <div id="BackLink">
     <a href="mainForm">Return to Main Menu</a>

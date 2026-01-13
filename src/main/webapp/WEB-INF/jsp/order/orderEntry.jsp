@@ -56,35 +56,35 @@
                 <tr><th colspan="2">Billing Address</th></tr>
                 <tr>
                     <td>First Name:</td>
-                    <td><input type="text" name="billToFirstName" id="billToFirstName" value="${account.getFirstName()}" required /></td>
+                    <td><input type="text" name="billToFirstName" id="billToFirstName" value="${sessionScope.account.getFirstName()}" required /></td>
                 </tr>
                 <tr>
                     <td>Last Name:</td>
-                    <td><input type="text" name="billToLastName" id="billToLastName" value="${account.getLastName()}" required/></td>
+                    <td><input type="text" name="billToLastName" id="billToLastName" value="${sessionScope.account.getLastName()}" required/></td>
                 </tr>
                 <tr>
                     <td>Address 1:</td>
-                    <td><input type="text" name="billAddress1" id="billAddress1" value="${account.getAddress1()}" required/></td>
+                    <td><input type="text" name="billAddress1" id="billAddress1" value="${sessionScope.account.getAddress1()}" required/></td>
                 </tr>
                 <tr>
                     <td>Address 2:</td>
-                    <td><input type="text" name="billAddress2" id="billAddress2" /></td>
+                    <td><input type="text" name="billAddress2" id="billAddress2" value="${sessionScope.account.getAddress2()}/></td>
                 </tr>
                 <tr>
                     <td>City:</td>
-                    <td><input type="text" name="billCity" id="billCity" value="${account.getCity()}" required/></td>
+                    <td><input type="text" name="billCity" id="billCity" value="${sessionScope.account.getCity()}" required/></td>
                 </tr>
                 <tr>
                     <td>State:</td>
-                    <td><input type="text" name="billState" id="billState" value="${account.getState()}"/></td>
+                    <td><input type="text" name="billState" id="billState" value="${sessionScope.account.getState()}"/ ></td>
                 </tr>
                 <tr>
                     <td>Zip:</td>
-                    <td><input type="text" name="billZip" id="billZip" value="${account.getZip()}" required/></td>
+                    <td><input type="text" name="billZip" id="billZip" value="${sessionScope.account.getZip()}" required/></td>
                 </tr>
                 <tr>
                     <td>Country:</td>
-                    <td><input type="text" name="billCountry" id="billCountry" value="${account.getCountry()}" required/></td>
+                    <td><input type="text" name="billCountry" id="billCountry" value="${sessionScope.account.getCountry()}" required/></td>
                 </tr>
                 <tr>
                     <td colspan="2">

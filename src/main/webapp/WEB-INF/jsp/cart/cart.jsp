@@ -92,7 +92,7 @@
         </c:if>
     </div>
 
-    <div id="Separator">&nbsp;</div>
+<%--    <div id="Separator">&nbsp;</div>--%>
 </div>
 
 <script>

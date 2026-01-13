@@ -36,22 +36,22 @@
         </div>
 
         <div id="Menu">
-            <a href="cartForm">
-                <img align="middle" name="img_cart" src="images/cart.gif" />
+            <a href="cartForm" id="cart-image" >
+                <img align="middle" name="img_cart" src="images/new-images/shopping_cart.png" />
             </a>
             <div id="MenuContent">
 
                 <c:if test="${sessionScope.loginAccount == null}">
-                    <a href="signonForm" class="btn">登录</a>
-                    <a href="newAccount" class="btn">注册</a>
+                    <a href="signonForm" class="menu-item">登录</a>
+                    <a href="newAccount" class="menu-item">注册</a>
                 </c:if>
 
                 <c:if test="${sessionScope.loginAccount != null}">
-                    <a href="signoff">退出</a>
-                    <a href="myAccount">我的账号</a>
-                    <a href="listOrder">我的订单</a>
-                </c:if>
+                    <a href="signoff" class="menu-item">退出</a>
+                    <a href="myAccount" class="menu-item">账号</a>
+                    <a href="listOrder" class="menu-item">订单</a>
 
+                </c:if>
             </div>
         </div>
     </div>
@@ -91,7 +91,10 @@
             </a>
         </div>
         <div id="HelpLink">
-            <a href="help.html" class="NavCategory">帮助中心</a>
+            <a href="help.html" class="NavCategory">
+                <img src="images/new-images/help.png" />
+                <span>帮助中心</span>
+            </a>
         </div>
 
     </div>
