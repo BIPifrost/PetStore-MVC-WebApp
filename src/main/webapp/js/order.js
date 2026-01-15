@@ -128,11 +128,11 @@ window.onload = function() {
         return true;
     }
 
-    // ========== 3. 填充核对页数据 ==========
+    //填充核对页数据
     function fillPreviewData() {
         //填充支付信息
         document.getElementById('previewCardType').innerText = document.getElementById('cardType').value;
-        document.getElementById('previewCreditCard').innerText = document.getElementById('creditCard').value + ' * Fake number!';
+        document.getElementById('previewCreditCard').innerText = document.getElementById('creditCard').value;
         document.getElementById('previewExpiryDate').innerText = document.getElementById('expiryDate').value;
 
         //填充账单地址

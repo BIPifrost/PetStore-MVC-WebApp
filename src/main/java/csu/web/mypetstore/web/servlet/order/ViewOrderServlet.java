@@ -38,14 +38,14 @@ public class ViewOrderServlet extends HttpServlet {
         HttpSession session = request.getSession();
         Account account = (Account) session.getAttribute("loginAccount");
 
-        // 1. 验证用户登录状态
+        //验证用户登录状态
         if (account == null) {
             session.setAttribute("message", "请先登录再查看订单");
             response.sendRedirect(request.getContextPath() + SIGNON_FORM);
             return;
         }
 
-        // 2. 获取订单ID参数
+        //获取订单ID参数
         String orderIdParam = request.getParameter("orderId");
         if (orderIdParam == null || orderIdParam.isEmpty()) {
             request.setAttribute("message", "订单ID参数缺失");
@@ -55,17 +55,17 @@ public class ViewOrderServlet extends HttpServlet {
 
         try {
             int orderId = Integer.parseInt(orderIdParam);
-            // 3. 从数据库查询订单详情
+            //从数据库查询订单详情
             Order order = orderService.getOrder(orderId);
 
-            // 4. 验证订单归属（确保是当前用户的订单）
+            //验证订单归属（确保是当前用户的订单）
             if (!account.getUsername().equals(order.getUsername())) {
                 request.setAttribute("message", "您只能查看自己的订单");
                 request.getRequestDispatcher(ERROR_PAGE).forward(request, response);
                 return;
             }
 
-            // 5. 将订单对象传递给JSP
+            //将订单对象传递给JSP
             request.setAttribute("order", order);
             request.getRequestDispatcher(VIEW_ORDER).forward(request, response);
 

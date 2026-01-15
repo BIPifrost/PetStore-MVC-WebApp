@@ -1,51 +1,57 @@
 <%@ include file="../common/top.jsp"%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
 
-<div id="Catalog">
+<div class="register-card">
+    <!-- 错误提示：应用统一错误类选择器 -->
     <c:if test="${requestScope.newAccountMsg != null}">
-        <p><font color="red"> ${requestScope.newAccountMsg} </font></p>
+        <p class="error-msg">${requestScope.newAccountMsg}</p>
     </c:if>
-    <form action="newAccount" method="POST">
-        <h3>User Information</h3>
 
-        <table>
-            <tr>
-                <td>User ID:</td>
-                <td>
-                    <input type="text" name="username" id="usernameInput" required/>
-                    <span id="feedback"></span>
-                </td>
-            </tr>
-            <tr>
-                <td>New password:</td>
-                <td>
-                    <input type="text" name="password" id="passwordInput" required/>
-                </td>
-            </tr>
-            <tr>
-                <td>Repeat password:</td>
-                <td>
-                    <input type="text" name="repeatedPassword" required/>
-                </td>
-            </tr>
-            <tr>
-                <td>Email:</td>
-                <td>
-                    <input type="text" id="emailInput" name="email" size="40" value="${sessionScope.loginAccount.email}" required/>
-                </td>
-            </tr>
-            <tr>
-                <td>Verification code:</td>
-                <td>
-                    <input type="text" name="verificationCode" size="15" placeholder="verification code" required />
-                    <button type="button" id="sendCodeButton" onclick="sendVerificationCode()">Send VerificationCode</button>
-                </td>
-            </tr>
-        </table>
+    <form action="newAccount" method="POST" class="register-form">
+        <!-- 标题：应用表单标题类选择器 -->
+        <h3 class="form-title">User Information</h3>
 
-        <%@ include file="accountInfo.jsp"%>
+        <!-- User ID：应用垂直布局+标签+输入框+反馈类选择器 -->
+        <div class="form-item-vertical">
+            <label for="usernameInput" class="form-label">User ID:</label>
+            <input type="text" name="username" id="usernameInput" required class="form-input"/>
+            <span id="feedback" class="form-feedback"></span>
+        </div>
 
-        <input type="submit" value="Save Account Information" />
+        <!-- New password：应用垂直布局+标签+输入框类选择器 -->
+        <div class="form-item-vertical">
+            <label for="passwordInput" class="form-label">New password:</label>
+            <input type="text" name="password" id="passwordInput" required class="form-input"/>
+        </div>
+
+        <!-- Repeat password：应用垂直布局+标签+输入框类选择器 -->
+        <div class="form-item-vertical">
+            <label class="form-label">Repeat password:</label>
+            <input type="text" name="repeatedPassword" required class="form-input"/>
+        </div>
+
+        <!-- Email：应用垂直布局+标签+输入框类选择器 -->
+        <div class="form-item-vertical">
+            <label for="emailInput" class="form-label">Email:</label>
+            <input type="text" id="emailInput" name="email" value="${sessionScope.loginAccount.email}" required class="form-input"/>
+        </div>
+
+        <!-- Verification code：应用水平布局+标签+输入框+按钮类选择器 -->
+        <div class="form-item-horizontal">
+            <label class="form-label">Verification code:</label>
+            <input type="text" name="verificationCode" placeholder="verification code" required class="form-input verify-input"/>
+            <button type="button" id="sendCodeButton" onclick="sendVerificationCode()" class="form-btn-send">
+                Send VerificationCode
+            </button>
+        </div>
+
+        <!-- accountInfo.jsp：应用容器类选择器 -->
+        <div class="account-info-wrap">
+            <%@ include file="accountInfo.jsp"%>
+        </div>
+
+        <!-- 提交按钮：应用统一提交按钮类选择器 -->
+        <input type="submit" value="Save Account Information" class="form-submit">
     </form>
 </div>
 
