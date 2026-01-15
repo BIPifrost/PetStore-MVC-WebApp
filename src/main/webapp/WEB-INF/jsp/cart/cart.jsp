@@ -10,6 +10,7 @@
 
         <%-- 保留原表单，阻止Enter提交 --%>
         <form action="updateCart" method="post" onkeydown="if(event.keyCode===13){event.preventDefault();return false;}">
+            <%-- 表格样式已通过#Cart table统一，无需额外添加class --%>
             <table>
                 <tr>
                     <th><b>Item ID</b></th>
@@ -25,6 +26,7 @@
                 <c:choose>
                     <c:when test="${empty sessionScope.cart or sessionScope.cart.numberOfItems == 0}">
                         <tr>
+                                <%-- 空购物车行也添加圆角，保持视觉统一 --%>
                             <td colspan="8"><b>Your cart is empty.</b></td>
                         </tr>
                     </c:when>
@@ -62,16 +64,14 @@
                             </tr>
                         </c:forEach>
 
-                        <%-- 修复Sub Total行：删除嵌套td，修正colspan，恢复原始布局 --%>
+                        <%-- 小计行保持原有功能，样式由CSS优化 --%>
                         <tr>
-                                <%-- colspan=7 覆盖前7列，包含Sub Total文本+按钮 --%>
                             <td colspan="7">
                                 Sub Total: <span id="cart-subtotal">
                                     <fmt:formatNumber value="${sessionScope.cart.subTotal}" pattern="$#,##0.00" />
                                 </span>
                                 <input type="submit" value="Update Cart" />
                             </td>
-                                <%-- 最后一列留空，匹配表头的8列结构 --%>
                             <td>&nbsp;</td>
                         </tr>
                     </c:otherwise>

@@ -541,7 +541,6 @@ body>#Logo {
 #Cart{
     width: 69.99%;
     float: left;
-    background-color:#fff;
 }
 
 .order-header {
@@ -552,8 +551,8 @@ body>#Logo {
 }
 
 #MyList{
-    width: 30%;
-    float: left;
+    width: 25%;
+    float: right;
     background-color:#ccc;
     text-align:left;
 }
@@ -888,4 +887,145 @@ body>#Logo {
     font-size: 16px;
     cursor: pointer;
     box-sizing: border-box;
+}
+
+/* 覆盖原有Cart样式，统一为#catalog_form风格 */
+#Cart table {
+    width: 60%;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0 15px; /* 保持行间距和catalog_form一致 */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#Cart th {
+    text-align: center;
+    padding: 10px 20px;
+    color: #666;
+    font-size: 0.85rem;
+    text-transform: uppercase; /* 大写文字，和catalog_form一致 */
+    letter-spacing: 1px;
+    border: none;
+    background: transparent;
+}
+
+#Cart td {
+    background-color: #fff;
+    padding: 20px;
+    border: none;
+    vertical-align: middle;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 购物车表格行：左右两端圆角处理，和catalog_form一致 */
+#Cart tr td:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+#Cart tr td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* 购物车行悬停效果：和catalog_form一致的上浮+加深阴影 */
+#Cart tr:hover td {
+    background-color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    cursor: default; /* 购物车有输入框，悬停不使用pointer，避免误导 */
+}
+
+/* 购物车内部链接样式：统一为catalog_form的链接风格 */
+#Cart td a {
+    color: #333;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    display: block;
+}
+
+#Cart td a:hover {
+    color: #007BFF;
+}
+
+/* 购物车数量输入框美化，融入整体样式 */
+#Cart .quantity-input {
+    width: 60px;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    outline: none;
+    text-align: center;
+    font-size: 0.9rem;
+    transition: border 0.2s;
+}
+
+#Cart .quantity-input:focus {
+    border: 1px solid #4A90E2;
+    box-shadow: 0 0 0 1px rgb(74 144 226 / 0.3 );
+}
+
+/* 购物车按钮样式适配，保持和整体风格统一 */
+#Cart input[type="submit"],
+#Cart a.Button {
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+#Cart input[type="submit"] {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #333;
+}
+
+#Cart input[type="submit"]:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #000;
+    cursor: pointer;
+}
+
+#Cart a.Button {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    color: #333;
+    display: inline-block; /* 适配内边距 */
+}
+
+#Cart a.Button:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+    color: #000;
+    text-decoration: none;
+}
+
+/* 购物车小计行样式优化，保持视觉统一 */
+#Cart tr td[colspan="7"] {
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    padding: 20px;
+    text-align: right; /* 小计文字右对齐，更美观 */
+}
+
+/* 结算按钮样式优化，和整体风格匹配 */
+#Cart + a.Button {
+    display: inline-block;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background: #4A90E2;
+    color: #fff !important;
+    border-radius: 4px;
+    font-weight: 500;
+    text-align: center;
+}
+
+#Cart + a.Button:hover {
+    background: #3a80d2;
+    box-shadow: 0 2px 8px rgba(74, 144, 226, 0.4);
 }
