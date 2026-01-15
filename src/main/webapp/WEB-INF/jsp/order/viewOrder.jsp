@@ -108,11 +108,7 @@
     }
 </style>
 
-<div id="BackLink">
-    <a href="mainForm">Return to Main Menu</a>
-</div>
-
-<div id="Catalog">
+<div class="register-card">
     <!-- 订单详情容器：包裹所有内容，实现居中对齐 -->
     <div class="order-detail-container">
         <!-- 订单标题（替代原有第一个表格行，展示订单号和日期） -->

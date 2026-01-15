@@ -2,7 +2,7 @@
 
 <div id="BackLink">
     <a href="productForm?productId=${sessionScope.product.productId}">
-        &larr; Return to ${sessionScope.product.productId}
+        Return to ${sessionScope.product.productId}
     </a>
 </div>
 
@@ -28,11 +28,6 @@
             <div class="stock-info">
                 <c:if test="${sessionScope.item.quantity <= 0}">
                     <span class="stock-status back-ordered">Back ordered</span>
-                </c:if>
-                <c:if test="${sessionScope.item.quantity > 0}">
-                    <span class="stock-status in-stock">
-                        &#10004; ${sessionScope.item.quantity} in stock
-                    </span>
                 </c:if>
             </div>
         </div>

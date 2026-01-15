@@ -4,21 +4,6 @@
 <%@ include file="../common/top.jsp"%>
 
 <style>
-    /* 核心flex样式（保留你提供的两个类） */
-    .form-item-vertical {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        margin-bottom: 18px;
-    }
-
-    .form-item-horizontal {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        margin-bottom: 20px;
-    }
-
     /* 配套样式：替代原有table布局，确保页面美观 */
     .Button {
         padding: 5px 15px;
@@ -155,7 +140,7 @@
     <a href="${pageContext.request.contextPath}/mainForm">Return to Main Menu</a>
 </div>
 
-<div id="Catalog">
+<div class="register-card">
     <!-- 步骤导航（禁用，仅展示） -->
     <div class="order-header">
         <button>1. 支付&账单地址</button>
