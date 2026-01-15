@@ -10,9 +10,9 @@
     <h3 class="form-title">User Information</h3>
 
     <div class="form-item-vertical">
-      <label class="form-label">User ID:</label>
+      <label class="form-label">User name:</label>
       <span class="form-input" style="background-color: #f9f9f9; border-color: #eee; display: flex; align-items: center;">
-        ${sessionScope.username}
+        ${sessionScope.loginAccount.username}
       </span>
     </div>
 
