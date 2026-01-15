@@ -4,7 +4,7 @@
     <a href="mainForm">Return to Main Menu</a>
 </div>
 
-<div id="Catalog">
+<div id="catalog_form">
 
     <h2>${sessionScope.category.name}</h2>
     <table>
@@ -17,6 +17,7 @@
                 <td>
                     <a href="productForm?productId=${product.productId}">${product.productId}</a>
                 <td>${product.name}</td>
+                <td><a href="productForm?productId=${product.productId}">View</a></td>
             </tr>
         </c:forEach>
     </table>

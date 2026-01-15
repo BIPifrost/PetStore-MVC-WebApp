@@ -4,7 +4,7 @@
     <a href="categoryForm?categoryId=${sessionScope.category.categoryId}"> Return to ${sessionScope.category.name}</a>
 </div>
 
-<div id="Catalog">
+<div id="catalog_form">
 
     <h2>${sessionScope.product.name}</h2>
 

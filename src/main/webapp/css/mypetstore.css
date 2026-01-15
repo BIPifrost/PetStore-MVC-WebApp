@@ -17,29 +17,72 @@ img {
     border: 0;
 }
 
-/*li {*/
-/*    margin: 0ex 0ex 0ex 0ex;*/
-/*    padding: 0ex;*/
-/*}*/
-
-table {
-    border-width: 0;
-    empty-cells: show;
+h2{
+    text-align: center;
 }
 
-td, th {
-    empty-cells: show;
-    padding: .3ex .3ex;
-    vertical-align: top;
-    text-align: left;
-    border-width: 0;
-    border-spacing: 0;
-    background-color: #ececec
+#catalog_form table {
+    width: 60%;
+    margin: 20px auto;
+    border-collapse: separate;
+    border-spacing: 0 15px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-th {
-    font-weight: bold;
-    background-color: #e2e2e2;
+#catalog_form th {
+    text-align: center;
+    padding: 10px 20px;
+    color: #666;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    background: transparent;
+}
+
+
+#catalog_form td {
+    background-color: #fff;
+    padding: 20px;
+    border: none;
+    vertical-align: middle;
+    text-align: center;
+
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* 圆角处理：只给这一行的最左和最右加圆角 */
+#catalog_form tr td:first-child {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+#catalog_form tr td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+/* 鼠标悬停效果：轻微上浮 */
+#catalog_form tr:hover td {
+    background-color: #fff; /* 保持白色 */
+    transform: translateY(-3px); /* 向上浮动 3px */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* 阴影加深 */
+    cursor: pointer;
+}
+
+/* --- 链接美化 (Product ID 和 Name) --- */
+#catalog_form td a {
+    color: #333;            /* 深灰色，去掉刺眼的蓝色 */
+    text-decoration: none;  /* 去掉下划线 */
+    font-weight: 600;       /* 加粗 */
+    font-size: 1rem;
+    display: block;         /* 让链接填满单元格，扩大点击区域 */
+}
+
+#catalog_form td a:hover {
+    color: #007BFF;         /* 悬停时变回高亮色（如 JPetStore 的品牌绿或蓝） */
 }
 
 a, a:visited, a:link {
@@ -54,14 +97,13 @@ a:hover {
 a.Button, a.Button:link, a.Button:visited {
     padding: .3ex;
     color: #fff;
-    background-color: #005e21;
+
     text-decoration: none;
     font-size: 1.5ex;
 }
 
 a.Button:hover {
     color: #000;
-    background-color: #54c07a;
 }
 
 .container {
@@ -523,3 +565,119 @@ body>#Logo {
     color: red;
 }
 
+
+#CardShow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    background-color: #f4f6f9;
+    min-height: 60vh;
+}
+
+/* 卡片主体 */
+.product-card {
+    background-color: #ffffff;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+
+.card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 30px 20px;
+    color: white;
+}
+
+.card-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.card-subtitle {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.9rem;
+    opacity: 0.8;
+    letter-spacing: 1px;
+}
+
+
+.card-body {
+    padding: 25px;
+    color: #555;
+}
+
+.product-desc {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.stock-status {
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.in-stock { color: #28a745; background-color: #e6f9ec; }
+.back-ordered { color: #dc3545; background-color: #ffeef0; }
+
+
+.card-footer {
+    padding: 0 25px 30px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.price-tag {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #333;
+}
+
+
+.add-cart-btn {
+    display: inline-block;
+    padding: 12px 0;
+    background-color: #333;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.add-cart-btn:hover {
+    background-color: #007BFF;
+    box-shadow: 0 4px 10px rgba(0,123,255,0.3);
+}
+
+
+#BackLink {
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: -20px;
+    position: relative;
+    z-index: 2;
+}
+#BackLink a {
+    color: #666;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+#BackLink a:hover { text-decoration: underline; }
