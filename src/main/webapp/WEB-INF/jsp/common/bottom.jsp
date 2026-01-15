@@ -10,10 +10,12 @@
                 <img src="images/logo-topbar.gif" alt="MyPetStore" height="30">
             </div>
             <div class="social-links">
-                <a href="https://www.csu.edu.cn">
+                <a href="https://www.csu.edu.cn" class="links">
+<%--                    <img src="images/new-images/school.png" />--%>
                     CSU
                 </a>
-                <a href="https://gitee.com/wwwaker/web2025">
+                <a href="https://gitee.com/wwwaker/web2025" class="links">
+<%--                    <img src="images/new-images/github.png" />--%>
                     Gitee
                 </a>
             </div>

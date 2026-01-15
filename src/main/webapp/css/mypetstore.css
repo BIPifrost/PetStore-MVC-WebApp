@@ -360,6 +360,17 @@ body>#Logo {
     padding-left: 2rem;
 }
 
+.links {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.links img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
 .footer-title {
     color: white;
     font-size: 1.125rem;
@@ -528,16 +539,6 @@ body>#Logo {
     margin-right:auto;
 }
 
-#BackLink{
-    padding: 1ex;
-    display: block;
-    margin-left: auto;
-    width: fit-content;
-    border-width: 0.125rem 0 0.125rem 0;
-    border-style: solid;
-    border-color: #000;
-}
-
 #Cart{
     width: 69.99%;
     float: left;
@@ -667,18 +668,28 @@ body>#Logo {
 
 
 #BackLink {
+    padding: 0.5rem;
+    display: block;
+    margin-left: auto;
+    width: fit-content;
+    border-width: 0.125rem 0 0.125rem 0;
+    border-style: solid;
+    border-color: #000;
     text-align: center;
-    margin-top: 20px;
     margin-bottom: -20px;
     position: relative;
     z-index: 2;
 }
+
 #BackLink a {
     color: #666;
     text-decoration: none;
     font-size: 0.9rem;
 }
-#BackLink a:hover { text-decoration: underline; }
+
+#BackLink a:hover {
+    color: #409eff
+}
 
 .login-card {
     margin: 0 auto;

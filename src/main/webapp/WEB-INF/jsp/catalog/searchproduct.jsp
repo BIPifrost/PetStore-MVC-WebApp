@@ -5,11 +5,11 @@
     <a href="mainForm">Return to Main Menu</a>
 </div>
 
-<div id="Catalog">
+<div id="catalog_form">
 
     <table>
         <tr>
-            <th>&nbsp;</th>
+            <th>Product Description</th>
             <th>Product ID</th>
             <th>Name</th>
         </tr>
@@ -32,9 +32,6 @@
                 <td>${product.name}</td>
             </tr>
         </c:forEach>
-        <tr>
-            <td></td>
-        </tr>
 
     </table>
 
