@@ -1,96 +1,98 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
-<h3>Account Information</h3>
+<h3 class="form-title">Account Information</h3>
 
-<table>
-    <tr>
-        <td>First name:</td>
-        <td><input type="text" name="firstName" value="${sessionScope.loginAccount.firstName}" /></td>
-    </tr>
-    <tr>
-        <td>Last name:</td>
-        <td><input type="text" name="lastName" value="${sessionScope.loginAccount.lastName}" /></td>
-    </tr>
-    <c:if test="${sessionScope.loginAccount != null}">
-        <tr>
-            <td>Email:</td>
-            <td>
-                <input type="text" id="emailInput" name="email" size="40" value="${sessionScope.loginAccount.email}"/>
-            </td>
-        </tr>
-    </c:if>
+<div class="form-item-horizontal">
+    <div class="form-item-vertical">
+        <label class="form-label">First name:</label>
+        <input type="text" name="firstName" value="${sessionScope.loginAccount.firstName}" class="form-input" />
+    </div>
 
-    <tr>
-        <td>Phone:</td>
-        <td><input type="text" name="phone" value="${sessionScope.loginAccount.phone}"/></td>
-    </tr>
-    <tr>
-        <td>Address 1:</td>
-        <td><input type="text" name="address1" size="40" value="${sessionScope.loginAccount.address1}"/></td>
-    </tr>
-    <tr>
-        <td>Address 2:</td>
-        <td><input type="text" name="address2" size="40" value="${sessionScope.loginAccount.address2}"/></td>
-    </tr>
-    <tr>
-        <td>City:</td>
-        <td><input type="text" name="city" value="${sessionScope.loginAccount.city}"/></td>
-    </tr>
-    <tr>
-        <td>State:</td>
-        <td><input type="text" name="state" size="4" value="${sessionScope.loginAccount.state}"/></td>
-    </tr>
-    <tr>
-        <td>Zip:</td>
-        <td><input type="text" name="zip" size="10" value="${sessionScope.loginAccount.zip}"/></td>
-    </tr>
-    <tr>
-        <td>Country:</td>
-        <td><input type="text" name="country" size="15" value="${sessionScope.loginAccount.country}"/></td>
-    </tr>
-</table>
+    <div class="form-item-vertical">
+        <label class="form-label">Last name:</label>
+        <input type="text" name="lastName" value="${sessionScope.loginAccount.lastName}" class="form-input" />
+    </div>
+</div>
 
-<h3>Profile Information</h3>
+<c:if test="${sessionScope.loginAccount != null}">
+    <div class="form-item-vertical">
+        <label class="form-label">Email:</label>
+        <input type="text" id="emailInput" name="email" value="${sessionScope.loginAccount.email}" class="form-input" />
+    </div>
+</c:if>
 
-<table>
-    <tr>
-        <td>Language Preference:</td>
-        <td>
-            <select name="languagePreference">
-                <c:forEach var="language" items="${languages}">
-                    <option value="${language}"
-                            <c:if test="${sessionScope.loginAccount.languagePreference == language}">selected</c:if>>
-                            ${language}
-                    </option>
-                </c:forEach>
-            </select>
-        </td>
-    </tr>
-    <tr>
-        <td>Favourite Category:</td>
-        <td>
-            <select name="favouriteCategoryId">
-                <c:forEach var="category" items="${categories}">
-                    <option value="${category}"
-                            <c:if test="${sessionScope.loginAccount.favouriteCategoryId == category}">selected</c:if>>
-                            ${category}
-                    </option>
-                </c:forEach>
-            </select>
-        </td>
-    </tr>
-    <tr>
-        <td>Enable MyList</td>
-        <td>
-            <input type="checkbox" name="listOption"
-                   <c:if test="${sessionScope.loginAccount.listOption}">checked</c:if>/>
-        </td>
-    </tr>
-    <tr>
-        <td>Enable MyBanner</td>
-        <td>
-            <input type="checkbox" name="bannerOption"
-                   <c:if test="${sessionScope.loginAccount.bannerOption}">checked</c:if>/>
-        </td>
-    </tr>
+<div class="form-item-vertical">
+    <label class="form-label">Phone:</label>
+    <input type="text" name="phone" value="${sessionScope.loginAccount.phone}" class="form-input" />
+</div>
 
-</table>
+<div class="form-item-vertical">
+    <label class="form-label">Address 1:</label>
+    <input type="text" name="address1" value="${sessionScope.loginAccount.address1}" class="form-input" />
+</div>
+
+<div class="form-item-vertical">
+    <label class="form-label">Address 2:</label>
+    <input type="text" name="address2" value="${sessionScope.loginAccount.address2}" class="form-input" />
+</div>
+
+<div class="form-item-horizontal">
+    <div class="form-item-vertical">
+        <label class="form-label">City:</label>
+        <input type="text" name="city" value="${sessionScope.loginAccount.city}" class="form-input" />
+    </div>
+
+    <div class="form-item-vertical">
+        <label class="form-label">State:</label>
+        <input type="text" name="state" value="${sessionScope.loginAccount.state}" class="form-input" />
+    </div>
+</div>
+
+<div class="form-item-horizontal">
+    <div class="form-item-vertical">
+        <label class="form-label">Zip:</label>
+        <input type="text" name="zip" value="${sessionScope.loginAccount.zip}" class="form-input" />
+    </div>
+
+    <div class="form-item-vertical">
+        <label class="form-label">Country:</label>
+        <input type="text" name="country" value="${sessionScope.loginAccount.country}" class="form-input" />
+    </div>
+</div>
+
+<h3 class="form-title">Profile Information</h3>
+
+<div class="form-item-horizontal">
+    <div class="form-item-vertical">
+        <label class="form-label">Language Preference:</label>
+        <select name="languagePreference" class="form-input">
+            <c:forEach var="language" items="${languages}">
+                <option value="${language}" <c:if test="${sessionScope.loginAccount.languagePreference == language}">selected</c:if>>
+                        ${language}
+                </option>
+            </c:forEach>
+        </select>
+    </div>
+
+    <div class="form-item-vertical">
+        <label class="form-label">Favourite Category:</label>
+        <select name="favouriteCategoryId" class="form-input">
+            <c:forEach var="category" items="${categories}">
+                <option value="${category}" <c:if test="${sessionScope.loginAccount.favouriteCategoryId == category}">selected</c:if>>
+                        ${category}
+                </option>
+            </c:forEach>
+        </select>
+    </div>
+</div>
+
+<div class="form-item-horizontal">
+    <div class="form-item-horizontal">
+        <input type="checkbox" name="listOption" <c:if test="${sessionScope.loginAccount.listOption}">checked</c:if>/>
+        <label class="form-label">Enable MyList</label>
+    </div>
+
+    <div class="form-item-horizontal">
+        <input type="checkbox" name="bannerOption" <c:if test="${sessionScope.loginAccount.bannerOption}">checked</c:if>/>
+        <label class="form-label">Enable MyBanner</label>
+    </div>
+</div>

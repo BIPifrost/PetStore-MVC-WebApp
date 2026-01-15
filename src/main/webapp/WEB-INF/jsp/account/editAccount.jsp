@@ -1,36 +1,41 @@
 <%@ include file="../common/top.jsp"%>
 <%@ page contentType="text/html;charset=UTF-8" language="java" pageEncoding="UTF-8" %>
 
-<div id="Catalog">
+<div class="register-card">
   <c:if test="${requestScope.editAccountMsg != null}">
-    <p><font color="red"> ${requestScope.editAccountMsg} </font></p>
+    <p class="error-msg">${requestScope.editAccountMsg}</p>
   </c:if>
-  <form action="myAccount" method="POST">
-    <h3>User Information</h3>
 
-    <table>
-      <tr>
-        <td>User ID:</td>
-        <td>${sessionScope.username}</td>
-      </tr>
-      <tr>
-        <td>New password:</td>
-        <td>
-          <input type="password" name="password">
-        </td>
-      </tr>
-      <tr>
-        <td>Repeat password:</td>
-        <td>
-          <input type="text" name="repeatedPassword" />
-        </td>
-      </tr>
-    </table>
-    <%@ include file="accountInfo.jsp"%>
+  <form action="myAccount" method="POST" class="register-form">
+    <h3 class="form-title">User Information</h3>
 
-    <input type="submit" value="Save Account Information" />
+    <div class="form-item-vertical">
+      <label class="form-label">User ID:</label>
+      <span class="form-input" style="background-color: #f9f9f9; border-color: #eee; display: flex; align-items: center;">
+        ${sessionScope.username}
+      </span>
+    </div>
+
+    <div class="form-item-vertical">
+      <label class="form-label">New password:</label>
+      <input type="password" name="password" class="form-input">
+    </div>
+
+    <div class="form-item-vertical">
+      <label class="form-label">Repeat password:</label>
+      <input type="text" name="repeatedPassword" class="form-input" />
+    </div>
+
+    <div class="account-info-wrap">
+      <%@ include file="accountInfo.jsp"%>
+    </div>
+
+    <input type="submit" value="Save Account Information" class="form-submit" />
   </form>
-  <a href="listOrder">My Orders</a>
+
+  <div class="register-link-wrap" style="margin-top: 20px;">
+    <a href="listOrder" class="register-link">My Orders</a>
+  </div>
 </div>
 
 <%@ include file="../common/bottom.jsp"%>
