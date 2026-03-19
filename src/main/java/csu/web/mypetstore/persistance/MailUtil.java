@@ -9,9 +9,9 @@ import javax.mail.internet.*;
 public class MailUtil {
     // 【重要：请替换为您的实际配置】
     // 注意：这里的密码必须是“授权码” (Authorization Code)，而不是您的登录密码
-    private static final String HOST = "smtp.qq.com";
-    private static final String SENDER_EMAIL = "1750695426@qq.com";
-    private static final String SENDER_PASSWORD = "dvqwkyypjylccafd";
+    private static final String HOST = "";
+    private static final String SENDER_EMAIL = "";
+    private static final String SENDER_PASSWORD = "";
 
     // 生成随机 6 位数字验证码
     public static String generateCode() {
