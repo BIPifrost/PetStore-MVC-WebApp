@@ -58,7 +58,7 @@
 <script src="js/check-username.js"></script>
 
 <script>
-    var countdown = 60; // 倒计时 60 秒
+    var countdown = 60;
     var sendButton = document.getElementById("sendCodeButton");
 
     function setTime() {
@@ -76,25 +76,20 @@
             setTime()
         }, 1000)
     }
-
     function sendVerificationCode() {
         var email = document.getElementById("emailInput").value;
         if (!email) {
             alert("Input the Email！");
             return;
         }
-
-        // 1. 禁用按钮并开始倒计时
         setTime();
-
-        // 2. 发送 AJAX 请求到 Servlet
         var xhr = new XMLHttpRequest();
-        xhr.open("POST", "sendCode", true); // 假设您的 Servlet 映射路径是 /sendCode
+        xhr.open("POST", "sendCode", true);
         xhr.setRequestHeader("Content-Type", "application/x-www-form-urlencoded");
         xhr.onreadystatechange = function() {
             if (xhr.readyState == 4 && xhr.status == 200) {
                 var responseMsg = xhr.responseText;
-                alert(responseMsg); // 提示用户发送成功或失败
+                alert(responseMsg);
             }
         }
         xhr.send("email=" + email);

@@ -78,10 +78,7 @@
 <div id="category-tooltip"></div>
 
 <script type="text/javascript">
-    // 缓存 XMLHttpRequest 对象
     var xmlHttp;
-
-    // 创建 XMLHttpRequest 对象
     function createXMLHttpRequest() {
         if (window.XMLHttpRequest) {
             xmlHttp = new XMLHttpRequest();
@@ -89,8 +86,6 @@
             xmlHttp = new ActiveXObject("Microsoft.XMLHTTP");
         }
     }
-
-    // 鼠标移入事件：发起 AJAX 请求
     function showCategoryInfo(event, categoryId) {
         createXMLHttpRequest();
         var url = "categoryAjax?categoryId=" + categoryId + "&timestamp=" + new Date().getTime();
